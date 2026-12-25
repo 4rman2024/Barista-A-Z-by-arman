@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barista A–Z — Master the Art of Coffee | By Barista Arman</title>
+<meta name="description" content="Barista A–Z by Barista Arman — a premium interactive coffee academy. Learn coffee basics, espresso, latte art, manual brewing, recipes, tools, and professional barista skills.">
+<meta name="theme-color" content="#171412">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+/* ============ RESET & TOKENS ============ */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+:root{
+  --bg:#F5EFE5; --surface:#FFFDF8; --text:#171412; --muted:#593B2C;
+  --accent:#C58B51; --border:rgba(89,59,44,.12); --green:#304B3C;
+  --beige:#E6D6C1; --shadow:0 10px 40px rgba(23,20,18,.08);
+  --shadow-lg:0 20px 60px rgba(23,20,18,.14);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+}
+body.dark{
+  --bg:#171412; --surface:#211c18; --text:#F5EFE5; --muted:#c9b8a4;
+  --border:rgba(245,239,229,.1); --beige:#3a2f27;
+  --shadow:0 10px 40px rgba(0,0,0,.4);
+  --shadow-lg:0 20px 60px rgba(0,0,0,.55);
+}
+body{
+  font-family:var(--sans); background:var(--bg); color:var(--text);
+  line-height:1.6; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  transition:background .4s ease,color .4s ease;
+}
+img,svg{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select{font-family:inherit}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#fff}
+
+/* ============ NAV ============ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:.85rem 2rem;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  transition:background .4s ease;
+}
+.logo{
+  font-family:var(--serif);font-weight:700;font-size:1.35rem;
+  letter-spacing:.01em;line-height:1;display:flex;flex-direction:column;
+}
+.logo small{
+  font-family:var(--sans);font-size:.58rem;font-weight:600;
+  letter-spacing:.22em;color:var(--accent);margin-top:.15rem;text-transform:uppercase;
+}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:1.5rem;list-style:none;align-items:center}
+.nav-links a{
+  font-size:.82rem;font-weight:500;color:var(--muted);
+  letter-spacing:.01em;transition:color .2s;white-space:nowrap;
+}
+.nav-links a:hover{color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:.75rem}
+.search-wrap{position:relative}
+.search-input{
+  width:180px;padding:.55rem .9rem .55rem 2.2rem;
+  border:1px solid var(--border);border-radius:999px;
+  background:var(--surface);color:var(--text);font-size:.82rem;
+  transition:all .25s;outline:none;
+}
+.search-input:focus{width:240px;border-color:var(--accent)}
+.search-icon{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:var(--muted);width:14px;height:14px;pointer-events:none}
+.search-results{
+  position:absolute;top:calc(100% + .5rem);right:0;width:320px;max-height:360px;
+  overflow-y:auto;background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;box-shadow:var(--shadow-lg);padding:.5rem;
+  display:none;z-index:100;
+}
+.search-results.show{display:block}
+.search-result{
+  display:flex;align-items:center;gap:.65rem;padding:.6rem .75rem;
+  border-radius:8px;cursor:pointer;transition:background .15s;font-size:.84rem;
+}
+.search-result:hover{background:var(--beige)}
+.search-result .sr-type{
+  font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;flex-shrink:0;
+}
+.icon-btn{
+  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  color:var(--muted);transition:all .2s;background:var(--surface);
+  border:1px solid var(--border);
+}
+.icon-btn:hover{color:var(--accent);border-color:var(--accent)}
+.icon-btn svg{width:16px;height:16px}
+.menu-toggle{display:none}
+@media(max-width:1100px){
+  .nav-links{display:none}
+  .search-input{width:140px}
+  .search-input:focus{width:180px}
+  .menu-toggle{display:grid}
+  .nav-links.open{
+    display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;
+    background:var(--bg);padding:1rem 2rem;border-bottom:1px solid var(--border);
+    gap:.75rem;align-items:flex-start;
+  }
+}
+@media(max-width:600px){
+  nav{padding:.7rem 1rem}
+  .search-wrap{display:none}
+}
+
+/* ============ LAYOUT ============ */
+.section{padding:6rem 4rem;max-width:1400px;margin:0 auto;position:relative}
+@media(max-width:900px){.section{padding:4rem 1.5rem}}
+.section-head{max-width:720px;margin-bottom:3rem}
+.eyebrow{
+  display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:1rem;
+}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,4.5vw,3.6rem);margin-bottom:1rem}
+.section-head p{color:var(--muted);font-size:1.02rem;max-width:560px;line-height:1.7}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.85rem 1.6rem;border-radius:999px;font-size:.86rem;
+  font-weight:600;letter-spacing:.01em;transition:all .25s;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--text);color:var(--bg)}
+.btn-primary:hover{background:var(--accent);color:#171412;transform:translateY(-2px);box-shadow:0 10px 28px rgba(197,139,81,.35)}
+.btn-secondary{border:1px solid var(--border);color:var(--text)}
+.btn-secondary:hover{background:var(--text);color:var(--bg);transform:translateY(-2px)}
+.btn-accent{background:var(--accent);color:#171412}
+.btn-accent:hover{background:var(--text);color:var(--bg);transform:translateY(-2px)}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;
+  align-items:center;gap:2rem;padding:9rem 4rem 4rem;
+  max-width:1400px;margin:0 auto;position:relative;
+}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:7rem 1.5rem 3rem;gap:1rem;min-height:auto}
+}
+.hero-text{position:relative;z-index:2}
+.hero-credit{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1.5rem;
+  padding:.4rem .9rem;border:1px solid var(--border);border-radius:999px;
+  background:var(--surface);
+}
+.hero-credit::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.hero h1{
+  font-size:clamp(2.8rem,6.5vw,5.6rem);font-weight:500;
+  line-height:.98;letter-spacing:-.02em;margin-bottom:1.5rem;
+}
+.hero h1 em{font-style:italic;color:var(--accent);font-weight:400}
+.hero-sub{
+  font-size:1.05rem;color:var(--muted);max-width:32rem;
+  margin-bottom:2.25rem;line-height:1.75;
+}
+.hero-buttons{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:2rem}
+.hero-visual{
+  position:relative;height:580px;display:flex;align-items:center;justify-content:center;
+}
+@media(max-width:900px){.hero-visual{height:400px;order:-1}}
+#barista-canvas{width:100%;height:100%;position:relative;z-index:2}
+.hero-visual::before{
+  content:'';position:absolute;inset:12%;border-radius:50%;
+  background:radial-gradient(circle,rgba(197,139,81,.3),transparent 70%);
+  filter:blur(50px);z-index:0;
+}
+.hero-visual::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 40%,rgba(197,139,81,.12),transparent 60%);
+  pointer-events:none;z-index:1;
+}
+.barista-actions{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  display:flex;gap:.4rem;z-index:3;flex-wrap:wrap;justify-content:center;
+}
+.barista-actions button{
+  padding:.4rem .85rem;font-size:.72rem;font-weight:600;border-radius:999px;
+  background:var(--surface);border:1px solid var(--border);color:var(--muted);
+  transition:all .2s;letter-spacing:.02em;
+}
+.barista-actions button:hover{background:var(--accent);color:#171412;border-color:var(--accent)}
+.barista-fallback{
+  position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+}
+.barista-fallback svg{max-height:100%;width:auto}
+.no-three .barista-fallback{display:flex}
+.no-three #barista-canvas{display:none}
+.bean{
+  position:absolute;width:34px;height:24px;pointer-events:none;
+  opacity:.5;animation:float 9s ease-in-out infinite;
+}
+.bean svg{width:100%;height:100%}
+.bean-1{top:12%;left:5%;animation-delay:0s}
+.bean-2{top:70%;left:2%;animation-delay:-3s;width:26px}
+.bean-3{top:20%;right:6%;animation-delay:-5s;width:30px}
+.bean-4{bottom:10%;right:12%;animation-delay:-2s;width:22px}
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-18px) rotate(12deg)}
+}
+
+/* ============ MODULE / LESSON ============ */
+.module-panel{margin-top:1.5rem}
+.tabs{
+  display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;
+  border-bottom:1px solid var(--border);padding-bottom:.25rem;
+}
+.tab{
+  padding:.65rem 1.2rem;font-size:.85rem;font-weight:600;color:var(--muted);
+  border-radius:999px;transition:all .2s;white-space:nowrap;
+}
+.tab:hover{color:var(--accent)}
+.tab.active{background:var(--text);color:var(--bg)}
+.lesson{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;margin-bottom:.7rem;overflow:hidden;
+  transition:border-color .25s,box-shadow .25s;
+}
+.lesson.complete{border-color:rgba(48,75,60,.35)}
+.lesson-head{
+  display:flex;align-items:center;gap:1rem;width:100%;
+  padding:1rem 1.15rem;text-align:left;
+}
+.lesson-num{
+  font-family:var(--serif);font-size:1.05rem;color:var(--accent);
+  min-width:1.8rem;font-weight:600;
+}
+.lesson-title{flex:1;font-weight:600;font-size:.95rem;line-height:1.35}
+.lesson-check{
+  width:22px;height:22px;border-radius:50%;border:2px solid var(--border);
+  flex-shrink:0;position:relative;transition:all .2s;
+}
+.lesson-check::after{
+  content:'';position:absolute;inset:3px;border-radius:50%;
+  background:var(--green);opacity:0;transform:scale(0);transition:all .25s;
+}
+.lesson.complete .lesson-check{border-color:var(--green)}
+.lesson.complete .lesson-check::after{opacity:1;transform:scale(1)}
+.lesson-arrow{
+  font-size:1.2rem;color:var(--muted);transition:transform .25s;
+  font-weight:300;line-height:1;width:16px;text-align:center;
+}
+.lesson.open .lesson-arrow{transform:rotate(45deg);color:var(--accent)}
+.lesson-body{
+  max-height:0;overflow:hidden;transition:max-height .35s ease;
+}
+.lesson.open .lesson-body{max-height:420px}
+.lesson-body p{
+  padding:0 1.15rem 1.15rem 3.95rem;color:var(--muted);
+  font-size:.9rem;line-height:1.75;
+}
+
+/* ============ RECIPES ============ */
+.recipes-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;
+}
+.recipe-card{
+  perspective:1600px;height:500px;cursor:pointer;
+}
+.recipe-inner{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;transition:transform .85s cubic-bezier(.4,.2,.2,1);
+}
+.recipe-card.flipped .recipe-inner{transform:rotateY(180deg)}
+.recipe-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:20px;overflow:hidden;border:1px solid var(--border);
+  background:var(--surface);box-shadow:var(--shadow);
+}
+.recipe-front{display:flex;flex-direction:column}
+.recipe-art{
+  height:250px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,var(--beige),var(--bg));position:relative;
+}
+.recipe-art::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:50%;
+  background:linear-gradient(transparent,rgba(23,20,18,.06));
+}
+.cup-svg{height:200px;width:auto;filter:drop-shadow(0 12px 24px rgba(23,20,18,.18))}
+.recipe-front-info{padding:1.4rem 1.5rem;flex:1;display:flex;flex-direction:column}
+.recipe-cat{
+  font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;margin-bottom:.5rem;
+}
+.recipe-front-info h3{font-size:1.6rem;margin-bottom:.5rem}
+.recipe-front-info p{
+  font-size:.84rem;color:var(--muted);line-height:1.55;flex:1;
+  margin-bottom:1rem;
+}
+.recipe-view-btn{align-self:flex-start;font-size:.78rem;padding:.6rem 1.1rem}
+.recipe-back{
+  transform:rotateY(180deg);padding:1.4rem 1.5rem;overflow-y:auto;
+  background:var(--text);color:var(--bg);
+  display:flex;flex-direction:column;gap:.9rem;
+}
+.recipe-back::-webkit-scrollbar{width:4px}
+.recipe-back::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px}
+.recipe-back-head{display:flex;justify-content:space-between;align-items:center}
+.recipe-back-head h3{font-size:1.4rem;color:var(--bg)}
+.recipe-diff{
+  font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.25rem .6rem;border-radius:999px;font-weight:700;
+  background:var(--accent);color:#171412;
+}
+.recipe-specs{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;
+  padding:.9rem 0;border-top:1px solid rgba(245,239,229,.12);
+  border-bottom:1px solid rgba(245,239,229,.12);
+}
+.recipe-specs div{display:flex;flex-direction:column;gap:.15rem}
+.recipe-specs span{
+  font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;
+}
+.recipe-specs strong{font-size:.78rem;font-weight:600;color:var(--bg)}
+.recipe-section h4{
+  font-family:var(--sans);font-size:.62rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:.5rem;
+  font-weight:700;
+}
+.recipe-section ul,.recipe-section ol{padding-left:1.1rem;font-size:.8rem;line-height:1.6}
+.recipe-section li{margin-bottom:.3rem;color:rgba(245,239,229,.85)}
+.recipe-tips p{font-size:.8rem;line-height:1.6;color:rgba(245,239,229,.85)}
+.recipe-back-btn{
+  align-self:flex-start;margin-top:auto;font-size:.78rem;font-weight:600;
+  padding:.55rem 1.1rem;border-radius:999px;
+  border:1px solid rgba(245,239,229,.25);color:var(--bg);
+  transition:all .2s;
+}
+.recipe-back-btn:hover{background:var(--accent);color:#171412;border-color:var(--accent)}
+
+/* ============ EQUIPMENT ============ */
+.equip-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;
+}
+.equip-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:1.4rem 1.25rem;transition:all .25s;position:relative;overflow:hidden;
+}
+.equip-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--accent)}
+.equip-icon{
+  width:44px;height:44px;border-radius:12px;background:var(--beige);
+  display:grid;place-items:center;margin-bottom:1rem;color:var(--accent);
+}
+.equip-icon svg{width:22px;height:22px}
+.equip-card h4{font-size:1.05rem;margin-bottom:.35rem}
+.equip-card p{font-size:.8rem;color:var(--muted);line-height:1.55}
+
+/* ============ TOOLS ============ */
+.tools-tabs{
+  display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.5rem;
+}
+.tool-tab{
+  padding:.6rem 1.1rem;font-size:.8rem;font-weight:600;color:var(--muted);
+  border-radius:999px;border:1px solid var(--border);background:var(--surface);
+  transition:all .2s;
+}
+.tool-tab:hover{color:var(--accent);border-color:var(--accent)}
+.tool-tab.active{background:var(--accent);color:#171412;border-color:var(--accent)}
+.tool-panel{
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  padding:2rem;display:none;
+}
+.tool-panel.active{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tool-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:1rem;margin-bottom:1.5rem;
+}
+.tool-grid label{
+  display:flex;flex-direction:column;gap:.4rem;
+  font-size:.72rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--accent);
+}
+.tool-grid input,.tool-grid select{
+  padding:.75rem .9rem;border:1px solid var(--border);border-radius:10px;
+  background:var(--bg);color:var(--text);font-size:1rem;font-weight:600;
+  outline:none;transition:border-color .2s;
+}
+.tool-grid input:focus,.tool-grid select:focus{border-color:var(--accent)}
+.tool-output{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:1rem;padding-top:1.25rem;border-top:1px solid var(--border);
+}
+.out-item{
+  display:flex;flex-direction:column;gap:.3rem;
+}
+.out-item span{
+  font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:700;
+}
+.out-item strong{
+  font-family:var(--serif);font-size:1.8rem;font-weight:600;color:var(--accent);
+  line-height:1;
+}
+.out-item small{font-size:.72rem;color:var(--muted);font-weight:500}
+.timer-display{
+  font-family:var(--serif);font-size:4.5rem;font-weight:500;text-align:center;
+  color:var(--text);letter-spacing:.02em;margin:1rem 0 1.5rem;
+  font-variant-numeric:tabular-nums;
+}
+.timer-controls{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+.grind-scale{
+  position:relative;height:120px;margin:2rem 0 1rem;
+  background:linear-gradient(90deg,var(--beige),var(--accent),var(--muted));
+  border-radius:12px;overflow:hidden;
+}
+.grind-marker{
+  position:absolute;top:0;bottom:0;width:2px;background:var(--text);
+  transition:left .3s ease;
+}
+.grind-marker::after{
+  content:attr(data-label);
+  position:absolute;top:8px;left:50%;transform:translateX(-50%);
+  font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text);white-space:nowrap;
+  background:var(--surface);padding:.2rem .5rem;border-radius:999px;
+  border:1px solid var(--border);
+}
+.grind-labels{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted);font-weight:600}
+
+/* ============ ABOUT ============ */
+.about-grid{
+  display:grid;grid-template-columns:320px 1fr;gap:3rem;align-items:center;
+}
+@media(max-width:800px){.about-grid{grid-template-columns:1fr;gap:2rem}}
+.portrait{
+  position:relative;border-radius:24px;overflow:hidden;
+  background:linear-gradient(160deg,var(--beige),var(--accent));
+  aspect-ratio:1;box-shadow:var(--shadow-lg);
+}
+.portrait svg{width:100%;height:100%}
+.about-role{
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;margin-bottom:.6rem;
+}
+.about-name{font-size:2.6rem;margin-bottom:1rem;line-height:1}
+.about-bio{color:var(--muted);font-size:1rem;line-height:1.8;margin-bottom:1.5rem}
+.about-bio + .about-bio{margin-top:-.75rem}
+.signature{
+  font-family:var(--serif);font-style:italic;font-size:1.5rem;
+  color:var(--accent);margin:1.25rem 0;font-weight:500;
+}
+.social-row{display:flex;gap:.6rem;margin-top:1.5rem}
+.social-row a{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:var(--surface);border:1px solid var(--border);color:var(--muted);
+  transition:all .2s;
+}
+.social-row a:hover{background:var(--accent);color:#171412;border-color:var(--accent);transform:translateY(-2px)}
+.social-row svg{width:17px;height:17px}
+
+/* ============ DASHBOARD ============ */
+.dashboard{
+  background:var(--surface);border:1px solid var(--border);border-radius:24px;
+  padding:2.5rem;display:grid;grid-template-columns:auto 1fr;gap:2.5rem;
+  align-items:center;box-shadow:var(--shadow);
+}
+@media(max-width:800px){.dashboard{grid-template-columns:1fr;gap:2rem;padding:1.75rem}}
+.progress-ring-wrap{position:relative;width:160px;height:160px}
+.progress-ring{width:100%;height:100%;transform:rotate(-90deg)}
+.progress-ring circle{fill:none;stroke-width:10;stroke-linecap:round}
+.progress-ring .bg{stroke:var(--beige)}
+.progress-ring .fg{stroke:var(--accent);transition:stroke-dashoffset .6s ease}
+.progress-ring-label{
+  position:absolute;inset:0;display:grid;place-items:center;
+  text-align:center;flex-direction:column;
+}
+.progress-ring-label strong{
+  font-family:var(--serif);font-size:2rem;font-weight:600;line-height:1;
+  color:var(--text);
+}
+.progress-ring-label small{
+  font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);font-weight:700;display:block;margin-top:.25rem;
+}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1rem}
+.stat{
+  padding:1rem 1.1rem;background:var(--bg);border-radius:14px;
+  border:1px solid var(--border);
+}
+.stat-label{
+  font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;margin-bottom:.35rem;
+}
+.stat-value{font-family:var(--serif);font-size:1.6rem;font-weight:600;line-height:1}
+.badges-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem}
+.badge{
+  display:flex;align-items:center;gap:.45rem;
+  padding:.45rem .8rem;border-radius:999px;font-size:.72rem;font-weight:600;
+  background:var(--beige);color:var(--muted);border:1px solid var(--border);
+  transition:all .2s;
+}
+.badge.earned{background:var(--accent);color:#171412;border-color:var(--accent)}
+.badge svg{width:13px;height:13px}
+.cert-btn{
+  margin-top:1.5rem;display:inline-flex;
+}
+.cert-btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important}
+
+/* ============ FOOTER ============ */
+footer{
+  background:var(--text);color:var(--bg);padding:4rem 4rem 2rem;
+  margin-top:4rem;
+}
+@media(max-width:900px){footer{padding:3rem 1.5rem 1.5rem}}
+.footer-grid{
+  max-width:1400px;margin:0 auto;display:grid;
+  grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.5rem;
+  padding-bottom:2.5rem;border-bottom:1px solid rgba(245,239,229,.1);
+}
+@media(max-width:800px){.footer-grid{grid-template-columns:1fr 1fr;gap:2rem}}
+@media(max-width:500px){.footer-grid{grid-template-columns:1fr}}
+.footer-brand h3{font-size:1.6rem;color:var(--bg);margin-bottom:.25rem}
+.footer-brand small{
+  font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;display:block;margin-bottom:1rem;
+}
+.footer-tagline{
+  font-family:var(--serif);font-style:italic;font-size:1.15rem;
+  color:var(--accent);line-height:1.5;margin-bottom:1.25rem;
+}
+.footer-col h4{
+  font-family:var(--sans);font-size:.68rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:1rem;font-weight:700;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.footer-col a{
+  font-size:.84rem;color:rgba(245,239,229,.65);transition:color .2s;
+}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{
+  max-width:1400px;margin:1.5rem auto 0;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1rem;font-size:.78rem;color:rgba(245,239,229,.5);
+}
+
+/* ============ SCROLL ANIM ============ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+
+/* ============ MISC ============ */
+.hidden{display:none!important}
+.toast{
+  position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(100px);
+  background:var(--text);color:var(--bg);padding:.75rem 1.25rem;border-radius:999px;
+  font-size:.82rem;font-weight:600;z-index:2000;transition:transform .35s ease;
+  box-shadow:var(--shadow-lg);
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.divider{height:1px;background:var(--border);margin:2.5rem 0}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <a href="#home" class="logo">Barista A–Z<small>By Barista Arman</small></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#basics">Coffee Basics</a></li>
+    <li><a href="#espresso">Espresso</a></li>
+    <li><a href="#brewing">Brewing</a></li>
+    <li><a href="#recipes">Recipes</a></li>
+    <li><a href="#equipment">Equipment</a></li>
+    <li><a href="#skills">Barista Skills</a></li>
+    <li><a href="#tools">Coffee Tools</a></li>
+    <li><a href="#about">About Arman</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search…" aria-label="Search">
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-credit">By Barista Arman</div>
+    <h1>Master the <em>Art</em> of Coffee.</h1>
+    <p class="hero-sub">
+      From understanding coffee beans to pulling the perfect espresso and creating beautiful latte art.
+      Everything you need to become a confident barista — in one immersive academy.
+    </p>
+    <div class="hero-buttons">
+      <a href="#basics" class="btn btn-primary">Start Learning →</a>
+      <a href="#recipes" class="btn btn-secondary">Explore Coffee Recipes</a>
+      <a href="#about" class="btn btn-secondary">Meet Your Barista</a>
+    </div>
+    <div class="hero-stats" style="display:flex;gap:2rem;margin-top:1rem;flex-wrap:wrap">
+      <div><strong style="font-family:var(--serif);font-size:1.6rem;color:var(--accent)">10</strong><br><small style="font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600">Modules</small></div>
+      <div><strong style="font-family:var(--serif);font-size:1.6rem;color:var(--accent)">90+</strong><br><small style="font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600">Lessons</small></div>
+      <div><strong style="font-family:var(--serif);font-size:1.6rem;color:var(--accent)">15</strong><br><small style="font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600">Recipes</small></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="bean bean-1"><svg viewBox="0 0 60 40"><ellipse cx="30" cy="20" rx="28" ry="18" fill="#593B2C"/><path d="M8 20 Q30 8 52 20" stroke="#171412" stroke-width="2" fill="none"/></svg></div>
+    <div class="bean bean-2"><svg viewBox="0 0 60 40"><ellipse cx="30" cy="20" rx="28" ry="18" fill="#593B2C"/><path d="M8 20 Q30 8 52 20" stroke="#171412" stroke-width="2" fill="none"/></svg></div>
+    <div class="bean bean-3"><svg viewBox="0 0 60 40"><ellipse cx="30" cy="20" rx="28" ry="18" fill="#593B2C"/><path d="M8 20 Q30 8 52 20" stroke="#171412" stroke-width="2" fill="none"/></svg></div>
+    <div class="bean bean-4"><svg viewBox="0 0 60 40"><ellipse cx="30" cy="20" rx="28" ry="18" fill="#593B2C"/><path d="M8 20 Q30 8 52 20" stroke="#171412" stroke-width="2" fill="none"/></svg></div>
+    <div id="barista-canvas"></div>
+    <div class="barista-fallback">
+      <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="150" cy="380" rx="90" ry="14" fill="#593B2C"/>
+        <rect x="105" y="220" width="90" height="140" rx="20" fill="#304B3C"/>
+        <rect x="115" y="230" width="70" height="120" rx="14" fill="#593B2C"/>
+        <circle cx="150" cy="170" r="55" fill="#e8b48c"/>
+        <path d="M95 160 Q150 100 205 160 Q205 130 150 115 Q95 130 95 160Z" fill="#2b1b12"/>
+        <circle cx="132" cy="168" r="6" fill="#171412"/>
+        <circle cx="168" cy="168" r="6" fill="#171412"/>
+        <path d="M138 190 Q150 200 162 190" stroke="#8b3a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="70" y="250" width="30" height="60" rx="14" fill="#304B3C" transform="rotate(20 85 280)"/>
+        <rect x="200" y="250" width="30" height="60" rx="14" fill="#304B3C" transform="rotate(-20 215 280)"/>
+      </svg>
+    </div>
+    <div class="barista-actions">
+      <button data-barista-action="greeting">Wave</button>
+      <button data-barista-action="teaching">Explain</button>
+      <button data-barista-action="espresso">Pull Shot</button>
+      <button data-barista-action="steaming">Steam Milk</button>
+      <button data-barista-action="pouring">Pour Art</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COFFEE BASICS (M1) ============ -->
+<section class="section reveal" id="basics">
+  <div class="section-head">
+    <span class="eyebrow">Module 01</span>
+    <h2>Understanding Coffee</h2>
+    <p>Before you brew a single cup, understand what coffee really is — a fruit, a seed, a craft, and a journey from origin to your cup.</p>
+  </div>
+  <div class="module-panel" id="panel-m1"></div>
+</section>
+
+<!-- ============ ESPRESSO (M2–M6) ============ -->
+<section class="section reveal" id="espresso">
+  <div class="section-head">
+    <span class="eyebrow">Modules 02–06</span>
+    <h2>Espresso, Milk &amp; Latte Art</h2>
+    <p>Machine setup, grinders, extraction fundamentals, milk texturing, and latte art — the complete espresso craft.</p>
+  </div>
+  <div class="tabs" id="espressoTabs">
+    <button class="tab active" data-module="m2">Machine Setup</button>
+    <button class="tab" data-module="m3">Grinder</button>
+    <button class="tab" data-module="m4">Espresso Fundamentals</button>
+    <button class="tab" data-module="m5">Milk Steaming</button>
+    <button class="tab" data-module="m6">Latte Art</button>
+  </div>
+  <div class="module-panel" id="espressoPanel"></div>
+</section>
+
+<!-- ============ BREWING (M8) ============ -->
+<section class="section reveal" id="brewing">
+  <div class="section-head">
+    <span class="eyebrow">Module 08</span>
+    <h2>Manual Brewing</h2>
+    <p>V60, French Press, AeroPress, Chemex, Moka Pot, and Cold Brew — master the art of filter and immersion brewing.</p>
+  </div>
+  <div class="module-panel" id="panel-m8"></div>
+</section>
+
+<!-- ============ RECIPES (M7) ============ -->
+<section class="section reveal" id="recipes">
+  <div class="section-head">
+    <span class="eyebrow">Module 07</span>
+    <h2>Coffee Drinks</h2>
+    <p>Fifteen essential coffee drinks — with real specifications, step-by-step methods, and barista tips. Tap any card to flip.</p>
+  </div>
+  <div class="recipes-grid" id="recipesGrid"></div>
+</section>
+
+<!-- ============ EQUIPMENT (M9) ============ -->
+<section class="section reveal" id="equipment">
+  <div class="section-head">
+    <span class="eyebrow">Module 09</span>
+    <h2>Equipment</h2>
+    <p>The tools of the trade — what they do, why they matter, and what to look for.</p>
+  </div>
+  <div class="equip-grid" id="equipGrid"></div>
+</section>
+
+<!-- ============ BARISTA SKILLS (M10) ============ -->
+<section class="section reveal" id="skills">
+  <div class="section-head">
+    <span class="eyebrow">Module 10</span>
+    <h2>Professional Barista Skills</h2>
+    <p>The operational craft behind the counter — opening and closing, workflow, quality control, and professionalism.</p>
+  </div>
+  <div class="module-panel" id="panel-m10"></div>
+</section>
+
+<!-- ============ TOOLS ============ -->
+<section class="section reveal" id="tools">
+  <div class="section-head">
+    <span class="eyebrow">Interactive</span>
+    <h2>Coffee Tools</h2>
+    <p>Working calculators and guides for daily barista practice.</p>
+  </div>
+  <div class="tools-tabs" id="toolsTabs">
+    <button class="tool-tab active" data-tool="ratio">Espresso Ratio</button>
+    <button class="tool-tab" data-tool="water">Coffee-to-Water</button>
+    <button class="tool-tab" data-tool="v60">V60 Brew</button>
+    <button class="tool-tab" data-tool="milk">Milk Ratio</button>
+    <button class="tool-tab" data-tool="timer">Timer</button>
+    <button class="tool-tab" data-tool="trouble">Troubleshooting</button>
+    <button class="tool-tab" data-tool="grind">Grind Guide</button>
+  </div>
+
+  <div class="tool-panel active" id="tool-ratio">
+    <div class="tool-grid">
+      <label>Dose (g)<input type="number" id="ratio-dose" value="18" min="1" max="60" step="0.1"></label>
+      <label>Yield (g)<input type="number" id="ratio-yield" value="36" min="1" max="200" step="0.1"></label>
+      <label>Time (s)<input type="number" id="ratio-time" value="28" min="5" max="90" step="1"></label>
+    </div>
+    <div class="tool-output">
+      <div class="out-item"><span>Brew Ratio</span><strong id="ratio-out">1 : 2.00</strong><small id="ratio-strength">Balanced espresso</small></div>
+      <div class="out-item"><span>Extraction Window</span><strong id="ratio-window">25–30 s</strong><small>Adjust grind to hit time</small></div>
+      <div class="out-item"><span>Flow Rate</span><strong id="ratio-flow">0.64 g/s</strong><small>Yield ÷ time</small></div>
+    </div>
+  </div>
+
+  <div class="tool-panel" id="tool-water">
+    <div class="tool-grid">
+      <label>Coffee (g)<input type="number" id="water-coffee" value="15" min="1" max="100" step="0.1"></label>
+      <label>Ratio<select id="water-ratio">
+        <option value="12">1 : 12 (Strong)</option>
+        <option value="14">1 : 14</option>
+        <option value="15" selected>1 : 15 (Standard)</option>
+        <option value="16">1 : 16</option>
+        <option value="17">1 : 17 (Light)</option>
+      </select></label>
+    </div>
+    <div class="tool-output">
+      <div class="out-item"><span>Water</span><strong id="water-out">225 g</strong><small>≈ 225 ml</small></div>
+      <div class="out-item"><span>Coffee</span><strong id="water-coffee-out">15 g</strong><small>Ground weight</small></div>
+      <div class="out-item"><span>Cups</span><strong id="water-cups">1–2</strong><small>Based on 150 ml cup</small></div>
+    </div>
+  </div>
+
+  <div class="tool-panel" id="tool-v60">
+    <div class="tool-grid">
+      <label>Coffee (g)<input type="number" id="v60-coffee" value="15" min="5" max="60" step="0.5"></label>
+      <label>Ratio<select id="v60-ratio">
+        <option value="15">1 : 15</option>
+        <option value="16" selected>1 : 16</option>
+        <option value="17">1 : 17</option>
+      </select></label>
+    </div>
+    <div class="tool-output">
+      <div class="out-item"><span>Total Water</span><strong id="v60-water">240 g</strong><small>Including bloom</small></div>
+      <div class="out-item"><span>Bloom Water</span><strong id="v60-bloom">30 g</strong><small>2× coffee weight</small></div>
+      <div class="out-item"><span>Bloom Time</span><strong>30–45 s</strong><small>Let CO₂ escape</small></div>
+      <div class="out-item"><span>Total Time</span><strong>2:30–3:00</strong><small>Finish pour by 2:30</small></div>
+    </div>
+  </div>
+
+  <div class="tool-panel" id="tool-milk">
+    <div class="tool-grid">
+      <label>Drink<select id="milk-drink">
+        <option value="1.5">Macchiato (1 : 1.5)</option>
+        <option value="2">Cortado (1 : 2)</option>
+        <option value="2.5">Flat White (1 : 2.5)</option>
+        <option value="3" selected>Latte (1 : 3)</option>
+        <option value="2">Cappuccino (1 : 2)</option>
+      </select></label>
+      <label>Espresso (g)<input type="number" id="milk-espresso" value="18" min="5" max="60" step="0.5"></label>
+    </div>
+    <div class="tool-output">
+      <div class="out-item"><span>Milk</span><strong id="milk-out">54 ml</strong><small>Steamed to 60–65°C</small></div>
+      <div class="out-item"><span>Espresso</span><strong id="milk-espresso-out">18 g</strong><small>Liquid yield</small></div>
+      <div class="out-item"><span>Total Drink</span><strong id="milk-total">72 ml</strong><small>Plus foam head</small></div>
+    </div>
+  </div>
+
+  <div class="tool-panel" id="tool-timer">
+    <div class="timer-display" id="timerDisplay">00:00</div>
+    <div class="timer-controls">
+      <button class="btn btn-primary" id="timerStart">Start</button>
+      <button class="btn btn-secondary" id="timerReset">Reset</button>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:.8rem;margin-top:1.5rem">Use for espresso shots, V60 pours, or French press steeping.</p>
+  </div>
+
+  <div class="tool-panel" id="tool-trouble">
+    <div class="tool-grid" style="grid-template-columns:1fr">
+      <label>Symptom<select id="troubleSelect">
+        <option value="">Select a symptom…</option>
+        <option value="sour">Sour / Sharp / Thin</option>
+        <option value="bitter">Bitter / Dry / Harsh</option>
+        <option value="fast">Shot runs fast (&lt;20s)</option>
+        <option value="slow">Shot runs slow (&gt;35s)</option>
+        <option value="channel">Channeling / Uneven flow</option>
+      </select></label>
+    </div>
+    <div id="troubleOut" style="padding-top:1rem;color:var(--muted);font-size:.92rem;line-height:1.7">
+      <p>Select a symptom above to get causes and fixes.</p>
+    </div>
+  </div>
+
+  <div class="tool-panel" id="tool-grind">
+    <p style="color:var(--muted);font-size:.9rem;margin-bottom:1rem">Drag the marker to explore grind sizes and recommended brew methods.</p>
+    <div class="grind-scale" id="grindScale">
+      <div class="grind-marker" id="grindMarker" style="left:15%" data-label="Espresso"></div>
+    </div>
+    <div class="grind-labels"><span>Fine</span><span>Medium</span><span>Coarse</span></div>
+    <div style="margin-top:1.5rem">
+      <input type="range" id="grindRange" min="0" max="100" value="15" style="width:100%;accent-color:var(--accent)">
+    </div>
+    <div id="grindInfo" style="margin-top:1.5rem;padding:1.25rem;background:var(--bg);border-radius:14px;border:1px solid var(--border)">
+      <h4 style="font-size:1.1rem;margin-bottom:.5rem;color:var(--accent)">Espresso</h4>
+      <p style="font-size:.88rem;color:var(--muted);line-height:1.65">Fine, powdery grind. Recommended for espresso machines — 18g dose, 25–30 second extraction.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section reveal" id="about">
+  <div class="section-head">
+    <span class="eyebrow">The Educator</span>
+    <h2>Meet Your Barista</h2>
+  </div>
+  <div class="about-grid">
+    <div class="portrait">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#C58B51"/>
+            <stop offset="1" stop-color="#593B2C"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="400" fill="url(#bgGrad)"/>
+        <circle cx="200" cy="380" r="150" fill="#304B3C"/>
+        <rect x="140" y="250" width="120" height="150" rx="30" fill="#304B3C"/>
+        <rect x="150" y="260" width="100" height="140" rx="20" fill="#593B2C"/>
+        <path d="M150 260 L200 300 L250 260" fill="#171412" opacity=".3"/>
+        <circle cx="200" cy="180" r="68" fill="#e8b48c"/>
+        <path d="M132 160 Q200 90 268 160 Q268 120 200 100 Q132 120 132 160Z" fill="#2b1b12"/>
+        <path d="M140 165 Q145 155 155 158" stroke="#2b1b12" stroke-width="4" fill="none"/>
+        <path d="M245 158 Q255 155 260 165" stroke="#2b1b12" stroke-width="4" fill="none"/>
+        <circle cx="175" cy="180" r="8" fill="#171412"/>
+        <circle cx="225" cy="180" r="8" fill="#171412"/>
+        <circle cx="177" cy="178" r="2.5" fill="#fff"/>
+        <circle cx="227" cy="178" r="2.5" fill="#fff"/>
+        <path d="M185 205 Q200 218 215 205" stroke="#8b3a3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M170 218 Q200 232 230 218" stroke="#8b3a3a" stroke-width="2" fill="none" opacity=".4"/>
+        <ellipse cx="200" cy="190" rx="12" ry="16" fill="#e0a07a" opacity=".6"/>
+        <circle cx="200" cy="300" r="8" fill="#C58B51"/>
+      </svg>
+    </div>
+    <div>
+      <div class="about-role">Barista · Coffee Enthusiast · Coffee Educator</div>
+      <h3 class="about-name">Arman Sarwar</h3>
+      <p class="about-bio">
+        Welcome to Barista A–Z. I'm Arman, and this platform is dedicated to sharing coffee knowledge,
+        practical barista skills, brewing techniques, and the art behind every perfect cup.
+      </p>
+      <p class="about-bio">
+        My goal is to make professional coffee knowledge accessible to everyone — from beginners
+        making their first cup at home to baristas developing their professional skills.
+      </p>
+      <div class="signature">By Barista Arman</div>
+      <div class="social-row">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.5 7a3 3 0 0 0-2-2C18.7 4.5 12 4.5 12 4.5s-6.7 0-8.5.5a3 3 0 0 0-2 2A31 31 0 0 0 1 12a31 31 0 0 0 .5 5 3 3 0 0 0 2 2c1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5a3 3 0 0 0 2-2 31 31 0 0 0 .5-5 31 31 0 0 0-.5-5Z"/><path d="m10 15 5-3-5-3v6Z"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+        <a href="#" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section class="section reveal" id="dashboard">
+  <div class="section-head">
+    <span class="eyebrow">Your Journey</span>
+    <h2>Learning Dashboard</h2>
+    <p>Real progress, saved locally. Every lesson you complete is tracked — no fake numbers.</p>
+  </div>
+  <div class="dashboard">
+    <div class="progress-ring-wrap">
+      <svg class="progress-ring" viewBox="0 0 120 120">
+        <circle class="bg" cx="60" cy="60" r="50"/>
+        <circle class="fg" id="progressRing" cx="60" cy="60" r="50"
+          stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+      </svg>
+      <div class="progress-ring-label">
+        <strong id="progressPct">0%</strong>
+        <small>Complete</small>
+      </div>
+    </div>
+    <div>
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-label">Lessons</div>
+          <div class="stat-value"><span id="statLessons">0</span> / <span id="statTotal">0</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Saved Recipes</div>
+          <div class="stat-value" id="statRecipes">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Streak</div>
+          <div class="stat-value"><span id="statStreak">1</span> <small style="font-size:.9rem">day</small></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Level</div>
+          <div class="stat-value" id="statLevel">Beginner</div>
+        </div>
+      </div>
+      <div class="badges-row" id="badgesRow"></div>
+      <button class="btn btn-accent cert-btn" id="certBtn" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg>
+        Certificate of Completion
+      </button>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.75rem" id="certNote">Complete all lessons to unlock your certificate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>Barista A–Z</h3>
+      <small>By Barista Arman</small>
+      <p class="footer-tagline">Every cup has a story. Learn to make it perfect.</p>
+      <div class="social-row" style="margin-top:1rem">
+        <a href="#" aria-label="Instagram" style="background:rgba(245,239,229,.06);border-color:rgba(245,239,229,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" aria-label="YouTube" style="background:rgba(245,239,229,.06);border-color:rgba(245,239,229,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.5 7a3 3 0 0 0-2-2C18.7 4.5 12 4.5 12 4.5s-6.7 0-8.5.5a3 3 0 0 0-2 2A31 31 0 0 0 1 12a31 31 0 0 0 .5 5 3 3 0 0 0 2 2c1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5a3 3 0 0 0 2-2 31 31 0 0 0 .5-5 31 31 0 0 0-.5-5Z"/><path d="m10 15 5-3-5-3v6Z"/></svg></a>
+        <a href="#" aria-label="Email" style="background:rgba(245,239,229,.06);border-color:rgba(245,239,229,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="#basics">Coffee Basics</a></li>
+        <li><a href="#espresso">Espresso</a></li>
+        <li><a href="#brewing">Manual Brewing</a></li>
+        <li><a href="#recipes">Coffee Drinks</a></li>
+        <li><a href="#skills">Barista Skills</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="#tools">Espresso Ratio</a></li>
+        <li><a href="#tools">Coffee-to-Water</a></li>
+        <li><a href="#tools">V60 Calculator</a></li>
+        <li><a href="#tools">Brewing Timer</a></li>
+        <li><a href="#tools">Grind Guide</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#about">About Arman</a></li>
+        <li><a href="#">hello@baristaaz.com</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> Barista A–Z. All rights reserved.</span>
+    <span>Made with ☕ by Barista Arman</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const MODULES = {
+  m1: {
+    title: 'Understanding Coffee',
+    lessons: [
+      {id:'l1', t:'Coffee is a Fruit', b:'Coffee begins as a bright red cherry growing on a shrub. The seed inside — the bean — is what we roast and brew. Understanding this changes how you think about every cup.'},
+      {id:'l2', t:'Coffee Cherries', b:'Each cherry holds two seeds. Ripe cherries are picked at peak sweetness, usually by hand. Unripe or overripe cherries ruin flavor before roasting even begins.'},
+      {id:'l3', t:'Coffee Beans', b:'The green bean is dense, grassy, and stable. Roasting transforms it into the aromatic, brittle bean we grind.'},
+      {id:'l4', t:'Arabica vs Robusta', b:'Arabica is sweet, nuanced, and grown at altitude. Robusta is stronger, more bitter, and higher in caffeine. Most specialty coffee is Arabica.'},
+      {id:'l5', t:'Coffee-Growing Regions', b:'The Coffee Belt spans the tropics — Ethiopia, Colombia, Brazil, Guatemala, Kenya, and beyond. Origin shapes flavor more than any other factor.'},
+      {id:'l6', t:'Processing Methods', b:'Washed, natural, and honey processing change how much fruit stays on the bean — and how it tastes. Natural = fruity; washed = clean; honey = sweet.'},
+      {id:'l7', t:'Coffee Roasting', b:'Roasting is controlled heat and time. Light roasts preserve origin character; dark roasts build body and bitterness.'},
+      {id:'l8', t:'Roast Levels', b:'Light: bright and acidic. Medium: balanced and sweet. Dark: bold, smoky, chocolatey. Choose based on brewing method and preference.'},
+      {id:'l9', t:'Freshness & Degassing', b:'After roasting, beans release CO₂ for days. Wait 3–14 days for espresso; 1–7 days for filter. Too fresh and extraction is unstable.'},
+      {id:'l10', t:'Coffee Storage', b:'Store whole beans in an airtight container, away from light, heat, and moisture. Grind just before brewing. Never freeze unless vacuum-sealed.'}
+    ]
+  },
+  m2: {
+    title: 'Espresso Machine Setup',
+    lessons: [
+      {id:'l1', t:'Understanding Machines', b:'An espresso machine pushes hot water through a compacted puck of coffee at roughly 9 bars of pressure. Everything else is refinement.'},
+      {id:'l2', t:'Machine Components', b:'Group head, portafilter, steam wand, boiler, pressure gauge, water tank — each plays a specific role. Know them all.'},
+      {id:'l3', t:'Portafilter', b:'The portafilter holds the coffee puck. Basket size determines your dose — an 18g basket needs 18g of coffee.'},
+      {id:'l4', t:'Group Head', b:'The group head delivers water to the puck. Keep it clean and backflushed — residue builds up and ruins extraction.'},
+      {id:'l5', t:'Steam Wand', b:'The steam wand stretches and textures milk. Position the tip just below the surface at 3 o\'clock in the pitcher.'},
+      {id:'l6', t:'Pressure Gauge', b:'Aim for 9 bars during extraction. Lower pressure under-extracts; higher over-extracts. Watch the gauge on every shot.'},
+      {id:'l7', t:'Temperature', b:'Brew water should be 90–96°C. Too hot scorches the coffee; too cool under-extracts. Most machines set this in the PID.'},
+      {id:'l8', t:'Water Tank', b:'Use filtered water. Minerals affect flavor and scale buildup. Change water daily and descale monthly.'},
+      {id:'l9', t:'Grinder Setup', b:'Dial in the grinder before every session. A one-second difference in shot time changes everything.'},
+      {id:'l10', t:'Cleaning & Maintenance', b:'Backflush daily, descale monthly. A clean machine makes consistent coffee and lasts longer.'}
+    ]
+  },
+  m3: {
+    title: 'Understanding the Grinder',
+    lessons: [
+      {id:'l1', t:'Burr Grinder', b:'Burr grinders crush beans between two abrasive surfaces for a consistent particle size. Blade grinders produce uneven chunks — avoid them.'},
+      {id:'l2', t:'Flat vs Conical Burrs', b:'Flat burrs produce a more uniform grind with fewer fines. Conical burrs are quieter, more forgiving, and often preferred for espresso.'},
+      {id:'l3', t:'Grind Size', b:'Grind size controls extraction speed. Finer grind = slower flow = more extraction. Coarser grind = faster flow = less extraction.'},
+      {id:'l4', t:'Fine, Medium, Coarse', b:'Espresso: fine and powdery. Filter: medium, like table salt. French press: coarse, like breadcrumbs.'},
+      {id:'l5', t:'Grind Adjustment', b:'Change grind in small steps. Re-taste after each adjustment. One click can shift extraction dramatically.'},
+      {id:'l6', t:'Coffee Distribution', b:'Even distribution prevents channeling. Use a WDT tool or a leveling distributor before tamping.'},
+      {id:'l7', t:'Grinder Calibration', b:'Calibrate by timing a shot and adjusting the grind to hit your target window. Keep notes — coffee changes daily.'}
+    ]
+  },
+  m4: {
+    title: 'Espresso Fundamentals',
+    lessons: [
+      {id:'l1', t:'What is Espresso?', b:'Espresso is a concentrated coffee brewed under pressure — 9 bars, 25–30 seconds, typically 18g in and 36g out.'},
+      {id:'l2', t:'Dose', b:'The dry coffee weight in the basket. Standard: 18g for a double shot. Always weigh, never eyeball.'},
+      {id:'l3', t:'Yield', b:'The liquid weight out. Standard: 36g for a 1:2 ratio. Weigh the output — it is the only reliable measure of balance.'},
+      {id:'l4', t:'Extraction Time', b:'25–30 seconds for a balanced shot. Faster = under-extracted; slower = over-extracted.'},
+      {id:'l5', t:'Brew Ratio', b:'Dose ÷ yield. 1:2 is classic espresso; 1:1.5 is ristretto; 1:3 is lungo. Ratio drives body and strength.'},
+      {id:'l6', t:'Tamping', b:'Tamp level and firm — about 15kg of pressure. Consistency matters more than force. A flat puck is the goal.'},
+      {id:'l7', t:'Distribution', b:'Level the grounds before tamping. Uneven beds cause channeling and inconsistent extraction.'},
+      {id:'l8', t:'Channeling', b:'Water finds the path of least resistance, leaving some coffee under-extracted. Fix with better distribution and a level tamp.'},
+      {id:'l9', t:'Under-Extraction', b:'Sour, thin, fast shots. Grind finer, extend time, or raise temperature.'},
+      {id:'l10', t:'Over-Extraction', b:'Bitter, dry, slow shots. Grind coarser, shorten time, or lower temperature.'},
+      {id:'l11', t:'Balanced Espresso', b:'Sweet, bright, syrupy, with a long finish. Adjust one variable at a time and taste every shot.'}
+    ]
+  },
+  m5: {
+    title: 'Milk Steaming',
+    lessons: [
+      {id:'l1', t:'Milk Types', b:'Whole milk steams best — its fat and protein create silky microfoam. Oat and soy work with practice. Skim is harder to texture.'},
+      {id:'l2', t:'Milk Temperature', b:'Steam to 60–65°C. Beyond 70°C, proteins denature and flavor flattens. Use a thermometer or a calibrated hand.'},
+      {id:'l3', t:'Stretching Milk', b:'Introduce air early. The soft "tsss" sound means air is entering. Over-stretching creates stiff foam.'},
+      {id:'l4', t:'Texturing Milk', b:'After stretching, submerge the tip to create a whirlpool and break down bubbles. Aim for a glossy, paint-like texture.'},
+      {id:'l5', t:'Microfoam', b:'Tiny, uniform bubbles — glossy, paint-like, with no visible foam. This is what pours latte art.'},
+      {id:'l6', t:'Milk Consistency', b:'Good microfoam pours like wet paint. If it clumps or separates, it is over-stretched or overheated.'},
+      {id:'l7', t:'Steam Wand Positioning', b:'Tip just below the surface, 3 o\'clock position, angled to create a vortex. The vortex folds air and breaks bubbles.'},
+      {id:'l8', t:'Silky Milk', b:'Stretch for 2–3 seconds, then texture until 60–65°C. Tap the pitcher and swirl before pouring.'},
+      {id:'l9', t:'Common Steaming Mistakes', b:'Over-stretching, screaming wands, not cleaning between pitchers, and pouring too fast. Slow down and listen.'}
+    ]
+  },
+  m6: {
+    title: 'Latte Art',
+    lessons: [
+      {id:'l1', t:'Espresso Preparation', b:'Start with a fresh, well-extracted shot and a clean cup. Latte art begins with a solid espresso.'},
+      {id:'l2', t:'Milk Preparation', b:'Silky microfoam at 60–65°C. Swirl the pitcher to keep it glossy and integrated before pouring.'},
+      {id:'l3', t:'Cup Positioning', b:'Hold the cup tilted slightly toward the pitcher. This allows the foam to flow onto the surface.'},
+      {id:'l4', t:'Pouring Height', b:'Start high to sink milk into the espresso, then lower the pitcher to let the foam surface. Height controls what shows.'},
+      {id:'l5', t:'Pouring Speed', b:'Slow, steady pour. Faster flow creates thinner art; slower flow lays down thicker foam.'},
+      {id:'l6', t:'Heart', b:'Pour a white circle, then pull through the center to form a heart. Practice the pull at the very end.'},
+      {id:'l7', t:'Rosetta', b:'Wiggle the pitcher side to side while moving forward. The wiggle creates leaves; the pull creates the stem.'},
+      {id:'l8', t:'Tulip', b:'Layer three circles of foam, pulling through between each. Stack the layers and finish with a heart.'},
+      {id:'l9', t:'Swan', b:'A rosetta with a curved neck — practice the wiggle, then pull through to form the body and head.'},
+      {id:'l10', t:'Advanced Latte Art', b:'Stacked hearts, winged tulips, and multi-layered designs. Every advanced pour is built from basic control.'}
+    ]
+  },
+  m8: {
+    title: 'Manual Brewing',
+    lessons: [
+      {id:'l1', t:'V60', b:'Pour-over with a conical dripper. 15g coffee, 240g water, 2:30–3:00 total. Bloom with 30g water for 30–45 seconds.'},
+      {id:'l2', t:'French Press', b:'Immersion brew. Coarse grind, 1:15 ratio, 4-minute steep. Press slowly and pour immediately.'},
+      {id:'l3', t:'AeroPress', b:'Immersion plus pressure. 15g coffee, 200g water, 1:30 brew. Fast, forgiving, and versatile.'},
+      {id:'l4', t:'Chemex', b:'Thick filter, clean cup. 1:16 ratio, 4–5 minute brew. The heavy filter removes oils for a bright, tea-like cup.'},
+      {id:'l5', t:'Moka Pot', b:'Stovetop pressure brew. Fine-medium grind, medium heat, 3–5 minutes. Remove from heat before it sputters.'},
+      {id:'l6', t:'Cold Brew', b:'Coarse grind, cold water, 1:8 ratio, 12–18 hours in the fridge. Strain twice for clarity.'}
+    ]
+  },
+  m10: {
+    title: 'Professional Barista Skills',
+    lessons: [
+      {id:'l1', t:'Cafe Opening Procedures', b:'Turn on machines, check water, calibrate the grinder, set up the station. A smooth opening sets the tone for the day.'},
+      {id:'l2', t:'Cafe Closing Procedures', b:'Clean equipment, backflush, restock, count the till. Leave the bar better than you found it.'},
+      {id:'l3', t:'Coffee Station Setup', b:'Everything within reach: cups, milk, towels, scale, tamper. Efficiency lives in the layout.'},
+      {id:'l4', t:'Workflow Management', b:'Batch tasks, prep ahead, keep movements efficient. Flow beats speed.'},
+      {id:'l5', t:'Customer Service', b:'Greet, listen, recommend, thank. Every interaction is part of the cup.'},
+      {id:'l6', t:'Coffee Quality Control', b:'Taste every shot. Consistency is the barista\'s signature. If it isn\'t right, remake it.'},
+      {id:'l7', t:'Hygiene & Sanitation', b:'Wash hands, clean surfaces, sanitize the wand between uses. Cleanliness is non-negotiable.'},
+      {id:'l8', t:'Equipment Cleaning', b:'Daily: backflush, wand soak. Weekly: deep clean. Monthly: descale. A clean machine is a reliable machine.'},
+      {id:'l9', t:'Inventory Management', b:'Track beans, milk, cups, and syrups. Order before you run out. Know your pars.'},
+      {id:'l10', t:'Teamwork', b:'Communicate orders clearly. Support your team. A calm bar is a fast bar.'},
+      {id:'l11', t:'Communication', b:'Call orders, confirm modifications, keep the line moving. Clear communication prevents costly mistakes.'},
+      {id:'l12', t:'Barista Professionalism', b:'Show up on time, dress neatly, stay calm under pressure. Professionalism is part of the craft.'}
+    ]
+  }
+};
+
+const EQUIPMENT = [
+  {name:'Espresso Machine', icon:'coffee', desc:'The core of the bar — 9 bars of pressure, precise temperature, and a steam wand for milk.'},
+  {name:'Coffee Grinder', icon:'settings', desc:'The single biggest upgrade for most home setups. Burr grinders deliver consistency.'},
+  {name:'Portafilter', icon:'filter', desc:'Holds the coffee puck. Basket size determines your dose and extraction.'},
+  {name:'Tamper', icon:'download', desc:'Compacts the puck level and firm. Consistency matters more than force.'},
+  {name:'Distributor', icon:'layers', desc:'Levels the coffee bed before tamping. Prevents channeling.'},
+  {name:'WDT Tool', icon:'git-branch', desc:'Fine needles break up clumps for even distribution. A barista favorite.'},
+  {name:'Knock Box', icon:'trash-2', desc:'Where spent pucks go. Keeps the bar clean and the workflow smooth.'},
+  {name:'Milk Pitcher', icon:'droplet', desc:'Steaming vessel. A 350–600 ml pitcher with a sharp spout gives the best control.'},
+  {name:'Coffee Scale', icon:'scale', desc:'Weighs dose and yield. Essential for consistent, repeatable espresso.'},
+  {name:'Thermometer', icon:'thermometer', desc:'Monitors milk temperature. Aim for 60–65°C — never boil.'},
+  {name:'V60 Dripper', icon:'filter', desc:'Conical pour-over dripper. The classic tool for clean, bright filter coffee.'},
+  {name:'Server', icon:'cup-soda', desc:'Glass carafe that receives brewed coffee. Lets you see color and volume.'},
+  {name:'Paper Filters', icon:'file-text', desc:'Thick filters for Chemex, thin for V60. Filters trap oils and fines for clarity.'},
+  {name:'Gooseneck Kettle', icon:'flame', desc:'Precision pour control. The gooseneck spout is essential for V60 and Chemex.'}
+];
+
+const RECIPES = [
+  {
+    id:'espresso', name:'Espresso', category:'Hot · Classic',
+    short:'The pure heart of coffee — intense, syrupy, and rich with crema.',
+    art: cupArt({surface:'#3a2415', foam:'#c9a06a', art:'swirl'}),
+    dose:'18 g', yield:'36 g', ratio:'1:2', time:'25–30 s', temp:'90–96°C', cup:'60–90 ml',
+    ingredients:['18 g finely ground coffee','36 g water (via machine)'],
+    steps:['Grind 18 g finely and distribute evenly.','Tamp level and firm.','Lock in portafilter and start extraction.','Stop at 36 g yield, 25–30 seconds.'],
+    tips:'Fresh beans (5–21 days off roast) and a clean machine are the two biggest factors.',
+    difficulty:'Beginner'
+  },
+  {
+    id:'doppio', name:'Doppio', category:'Hot · Classic',
+    short:'A double espresso — twice the dose, twice the intensity.',
+    art: cupArt({surface:'#3a2415', foam:'#c9a06a', art:'none', cupColor:'#FFFDF8'}),
+    dose:'18 g', yield:'36 g', ratio:'1:2', time:'25–30 s', temp:'90–96°C', cup:'90–120 ml',
+    ingredients:['18 g finely ground coffee','36 g water (via machine)'],
+    steps:['Prepare a double basket with 18 g coffee.','Tamp evenly and lock in.','Extract to 36 g in 25–30 seconds.','Serve immediately in a warm cup.'],
+    tips:'A doppio is the standard espresso base for milk drinks. Keep it consistent.',
+    difficulty:'Beginner'
+  },
+  {
+    id:'ristretto', name:'Ristretto', category:'Hot · Concentrated',
+    short:'A short, syrupy shot — sweeter and more intense than espresso.',
+    art: cupArt({surface:'#2a1a10', foam:'#b8894f', art:'none'}),
+    dose:'18 g', yield:'18–22 g', ratio:'1:1.2', time:'20–25 s', temp:'90–94°C', cup:'60 ml',
+    ingredients:['18 g finely ground coffee','18–22 g water (via machine)'],
+    steps:['Grind fine and tamp.','Start extraction and stop at 18–22 g.','Serve in a pre-warmed demitasse.'],
+    tips:'Ristretto is about body and sweetness — expect syrupy texture and a cocoa finish.',
+    difficulty:'Intermediate'
+  },
+  {
+    id:'lungo', name:'Lungo', category:'Hot · Extended',
+    short:'A longer pull — more volume, lighter body, and a longer finish.',
+    art: cupArt({surface:'#4a2e1a', foam:'#d4b07a', art:'none'}),
+    dose:'18 g', yield:'54 g', ratio:'1:3', time:'35–40 s', temp:'90–96°C', cup:'120 ml',
+    ingredients:['18 g finely ground coffee','54 g water (via machine)'],
+    steps:['Grind slightly coarser than espresso.','Tamp and lock in.','Extract to 54 g over 35–40 seconds.'],
+    tips:'Lungo can taste bitter if the grind is too fine. Coarsen and extend the time.',
+    difficulty:'Intermediate'
+  },
+  {
+    id:'americano', name:'Americano', category:'Hot · Classic',
+    short:'Espresso stretched with hot water — clean, bright, and long.',
+    art: cupArt({surface:'#3a2415', foam:'#d4b07a', art:'none'}),
+    dose:'18 g', yield:'36 g + 150 g water', ratio:'1:2 + water', time:'25–30 s', temp:'85°C', cup:'240 ml',
+    ingredients:['18 g finely ground coffee','36 g espresso','150 g hot water'],
+    steps:['Pull a double espresso (18 g in, 36 g out).','Pour 150 g hot water into a cup.','Add the espresso on top.','Serve immediately.'],
+    tips:'Add espresso to water — not water to espresso — to preserve crema.',
+    difficulty:'Beginner'
+  },
+  {
+    id:'cappuccino', name:'Cappuccino', category:'Hot · Milk',
+    short:'Espresso, steamed milk, and foam in equal harmony.',
+    art: cupArt({surface:'#6b4a2e', foam:'#f0e4d0', art:'heart'}),
+    dose:'18 g', yield:'36 g', ratio:'1:1:1', time:'25–30 s', temp:'60–65°C milk', cup:'150–180 ml',
+    ingredients:['18 g finely ground coffee','36 g espresso','60 ml steamed milk','60 ml milk foam'],
+    steps:['Pull a double espresso into a 150 ml cup.','Steam milk to 60–65°C with firm microfoam.','Pour milk and foam in equal parts.','Finish with a light dusting of cocoa if desired.'],
+    tips:'Traditional cappuccino has a defined foam cap — not a latte art pour.',
+    difficulty:'Beginner'
+  },
+  {
+    id:'flatwhite', name:'Flat White', category:'Hot · Milk',
+    short:'A double espresso with silky microfoam — smooth and strong.',
+    art: cupArt({surface:'#6b4a2e', foam:'#f0e4d0', art:'heart'}),
+    dose:'18 g', yield:'36 g', ratio:'1:2', time:'25–30 s', temp:'60–65°C milk', cup:'160–180 ml',
+    ingredients:['18 g finely ground coffee','36 g espresso','70–80 ml steamed milk'],
+    steps:['Pull a double espresso into a pre-warmed cup.','Steam milk to 60–65°C with silky microfoam.','Pour from a low height in a steady stream.','Finish with a simple latte art heart.'],
+    tips:'Flat white uses less milk than a latte and a thinner foam layer. The espresso should dominate.',
+    difficulty:'Intermediate'
+  },
+  {
+    id:'latte', name:'Latte', category:'Hot · Milk',
+    short:'Espresso with plenty of steamed milk — creamy and approachable.',
+    art: cupArt({surface:'#8a6a48', foam:'#f5ede0', art:'rosetta'}),
+    dose:'18 g', yield:'36 g', ratio:'1:3–4', time:'25–30 s', temp:'60–65°C milk', cup:'240–300 ml',
+    ingredients:['18 g finely ground coffee','36 g espresso','100–140 ml steamed milk'],
+    steps:['Pull a double espresso into a 240 ml cup.','Steam milk to 60–65°C with glossy microfoam.','Pour slowly from a height, then lower to create art.','Finish with a heart or rosetta.'],
+    tips:'A latte is all about milk texture. Too much foam makes it a cappuccino; too little makes it flat.',
+    difficulty:'Beginner'
+  },
+  {
+    id:'cortado', name:'Cortado', category:'Hot · Milk',
+    short:'Equal parts espresso and warm milk — balanced and intense.',
+    art: cupArt({surface:'#5a3a22', foam:'#f0e0c8', art:'none'}),
+    dose:'18 g', yield:'36 g', ratio:'1:1', time:'25–30 s', temp:'60–65°C milk', cup:'120 ml',
+    ingredients:['18 g finely ground coffee','36 g espresso','36 ml steamed milk'],
+    steps:['Pull a double espresso into a 120 ml glass.','Steam milk to 60–65°C with light microfoam.','Pour the milk gently over the shot.','Serve immediately.'],
+    tips:'Cortado is about balance — the milk should soften the espresso without hiding it.',
+    difficulty:'Intermediate'
+  },
+  {
+    id:'macchiato', name:'Macchiato', category:'Hot · Milk',
+    short:'Espresso "stained" with a dollop of milk foam.',
+    art: cupArt({surface:'#3a2415', foam:'#f5ede0', art:'none'}),
+    dose:'18 g', yield:'36 g', ratio:'1:0.5', time:'25–30 s', temp:'60–65°C milk', cup:'60–90 ml',
+    ingredients:['18 g finely ground coffee','36 g espresso','15–20 ml milk foam'],
+    steps:['Pull a double espresso into a small cup.','Steam a small amount of milk to a firm foam.','Spoon a dollop of foam on top of the espresso.'],
+    tips:'Macchiato means "stained" — the espresso should still dominate.',
+    difficulty:'Beginner'
+  },
+  {
+    id:'mocha', name:'Mocha', category:'Hot · Sweet',
+    short:'Espresso, chocolate, and steamed milk — a dessert in a cup.',
+    art: cupArt({surface:'#4a2e1a', foam:'#e8d0b0', art:'heart'}),
+    dose:'18 g', yield:'36 g', ratio:'1:2 + choc', time:'25–30 s', temp:'60–65°C milk', cup:'240 ml',
+    ingredients:['18 g finely ground coffee','36 g espresso','1–2 tbsp chocolate syrup','120 ml steamed milk','Whipped cream (optional)'],
+    steps:['Add chocolate syrup to the bottom of a cup.','Pull a double espresso and pour over the chocolate.','Stir to combine.','Steam milk and pour gently over the top.','Finish with whipped cream and cocoa.'],
+    tips:'Use high-quality dark chocolate for a richer flavor. Balance sweetness with a strong shot.',
+    difficulty:'Beginner'
+  },
+  {
+    id:'affogato', name:'Affogato', category:'Cold · Dessert',
+    short:'A shot of hot espresso poured over cold vanilla gelato.',
+    art: glassArt({liquid:'#f5ede0', milk:'#e8d0b0', ice:false, top:'#3a2415'}),
+    dose:'18 g', yield:'36 g', ratio:'1:1', time:'25–30 s', temp:'Hot espresso, cold gelato', cup:'120 ml glass',
+    ingredients:['18 g finely ground coffee','36 g espresso','1 scoop vanilla gelato'],
+    steps:['Place a scoop of gelato in a small glass.','Pull a double espresso.','Pour the hot espresso over the gelato.','Serve immediately with a spoon.'],
+    tips:'The contrast of hot espresso and cold gelato is the whole point — serve right away.',
+    difficulty:'Beginner'
+  },
+  {
+    id:'icedlatte', name:'Iced Latte', category:'Cold · Milk',
+    short:'Espresso, cold milk, and ice — smooth and refreshing.',
+    art: glassArt({liquid:'#c9a680', milk:'#f0e4d0', ice:true}),
+    dose:'18 g', yield:'36 g', ratio:'1:3', time:'25–30 s', temp:'Cold', cup:'300 ml glass',
+    ingredients:['18 g finely ground coffee','36 g espresso','120 ml cold milk','Ice cubes'],
+    steps:['Fill a tall glass with ice.','Pour cold milk over the ice.','Pull a double espresso and let it cool slightly.','Pour the espresso over the milk and stir gently.'],
+    tips:'Use a 1:3 ratio of espresso to milk. Add ice last to avoid dilution.',
+    difficulty:'Beginner'
+  },
+  {
+    id:'icedamericano', name:'Iced Americano', category:'Cold · Classic',
+    short:'Espresso over cold water and ice — clean and bold.',
+    art: glassArt({liquid:'#3a2415', milk:'#5a3a22', ice:true}),
+    dose:'18 g', yield:'36 g', ratio:'1:4', time:'25–30 s', temp:'Cold', cup:'300 ml glass',
+    ingredients:['18 g finely ground coffee','36 g espresso','150 ml cold water','Ice cubes'],
+    steps:['Fill a tall glass with ice and cold water.','Pull a double espresso.','Pour the espresso over the water.','Stir gently and serve.'],
+    tips:'Pour espresso into water, not the reverse, to preserve the crema layer.',
+    difficulty:'Beginner'
+  },
+  {
+    id:'coldbrew', name:'Cold Brew', category:'Cold · Slow',
+    short:'Coarse coffee steeped in cold water for 12–18 hours — smooth and low-acid.',
+    art: glassArt({liquid:'#4a2e1a', milk:'#6b4a2e', ice:true}),
+    dose:'80 g', yield:'640 g', ratio:'1:8', time:'12–18 h', temp:'Cold', cup:'300 ml glass',
+    ingredients:['80 g coarse ground coffee','640 g cold water','Ice (for serving)'],
+    steps:['Combine coarse coffee and cold water in a jar.','Stir gently and cover.','Steep 12–18 hours in the fridge.','Strain through a fine filter or cheesecloth.','Serve over ice.'],
+    tips:'Coarse grind is essential — fine particles make the brew muddy. Strain twice for clarity.',
+    difficulty:'Beginner'
+  }
+];
+
+/* ============================================================
+   SVG ART GENERATORS
+   ============================================================ */
+function cupArt({surface='#3a2415', foam='#c9a06a', art='none', cupColor='#FFFDF8'}){
+  const arts = {
+    heart:`<path d="M150 92 C143 84 132 86 132 95 C132 103 150 112 150 112 C150 112 168 103 168 95 C168 86 157 84 150 92 Z" fill="${foam}"/>`,
+    rosetta:`<path d="M150 88 Q138 94 134 100 M150 88 Q162 94 166 100 M150 92 Q140 98 136 104 M150 92 Q160 98 164 104 M150 96 Q143 101 140 106 M150 96 Q157 101 160 106" stroke="${foam}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+    tulip:`<circle cx="150" cy="93" r="4" fill="${foam}"/><circle cx="150" cy="100" r="5" fill="${foam}"/><circle cx="150" cy="108" r="6" fill="${foam}"/>`,
+    swirl:`<path d="M150 96 Q160 99 158 107 Q152 111 145 107 Q140 101 148 94" stroke="${foam}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+    none:''
+  };
+  return `<svg viewBox="0 0 300 300" class="cup-svg" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="150" cy="258" rx="105" ry="15" fill="#E6D6C1"/>
+    <ellipse cx="150" cy="254" rx="88" ry="9" fill="#F5EFE5"/>
+    <path d="M230 135 Q272 135 272 168 Q272 202 230 202" fill="none" stroke="${cupColor}" stroke-width="16" stroke-linecap="round"/>
+    <path d="M230 135 Q272 135 272 168 Q272 202 230 202" fill="none" stroke="#E6D6C1" stroke-width="4" stroke-linecap="round"/>
+    <path d="M68 105 C68 105 72 238 90 244 C118 252 182 252 210 244 C228 238 232 105 232 105 Z" fill="${cupColor}" stroke="#E6D6C1" stroke-width="2"/>
+    <ellipse cx="150" cy="105" rx="82" ry="14" fill="${cupColor}" stroke="#E6D6C1" stroke-width="2"/>
+    <ellipse cx="150" cy="105" rx="76" ry="10" fill="${surface}"/>
+    ${arts[art]||''}
+  </svg>`;
+}
+
+function glassArt({liquid='#c9a680', milk='#f0e4d0', ice=true, top=null}){
+  const iceSVG = ice ? `
+    <rect x="105" y="130" width="38" height="38" rx="6" fill="rgba(255,255,255,.45)" transform="rotate(12 124 149)"/>
+    <rect x="155" y="155" width="36" height="36" rx="6" fill="rgba(255,255,255,.4)" transform="rotate(-15 173 173)"/>
+    <rect x="120" y="185" width="34" height="34" rx="6" fill="rgba(255,255,255,.35)" transform="rotate(8 137 202)"/>
+  ` : '';
+  const topSVG = top ? `<ellipse cx="150" cy="72" rx="60" ry="8" fill="${top}"/>` : '';
+  return `<svg viewBox="0 0 300 300" class="cup-svg" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="150" cy="262" rx="82" ry="12" fill="#E6D6C1" opacity=".6"/>
+    <clipPath id="gc-${Math.random().toString(36).slice(2,8)}">
+      <path d="M88 72 L80 260 Q150 274 220 260 L212 72 Z"/>
+    </clipPath>
+    <path d="M88 72 L80 260 Q150 274 220 260 L212 72 Z" fill="rgba(255,253,248,.55)" stroke="#E6D6C1" stroke-width="2"/>
+    <g clip-path="url(#gc-${Math.random().toString(36).slice(2,8)})">
+      <rect x="78" y="92" width="144" height="180" fill="${liquid}"/>
+      <path d="M78 130 Q150 118 222 130 L222 170 Q150 158 78 170 Z" fill="${milk}" opacity=".7"/>
+      <path d="M78 180 Q150 168 222 180 L222 220 Q150 208 78 220 Z" fill="${milk}" opacity=".5"/>
+      ${iceSVG}
+    </g>
+    <ellipse cx="150" cy="72" rx="62" ry="11" fill="rgba(255,253,248,.55)" stroke="#E6D6C1" stroke-width="2"/>
+    ${topSVG}
+  </svg>`;
+}
+
+/* ============================================================
+   PROGRESS STORE
+   ============================================================ */
+const STORAGE_KEY = 'barista_az_v1';
+let store = loadStore();
+function loadStore(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) return Object.assign({completed:[],recipes:[],quiz:{},lastVisit:null,streak:0},JSON.parse(raw));
+  }catch(e){}
+  return {completed:[],recipes:[],quiz:{},lastVisit:null,streak:0};
+}
+function saveStore(){
+  try{localStorage.setItem(STORAGE_KEY, JSON.stringify(store));}catch(e){}
+}
+function updateStreak(){
+  const today = new Date().toDateString();
+  if(store.lastVisit === today) return;
+  const yesterday = new Date(Date.now()-86400000).toDateString();
+  store.streak = (store.lastVisit === yesterday) ? (store.streak||0)+1 : 1;
+  store.lastVisit = today;
+  saveStore();
+}
+
+const TOTAL_LESSONS = Object.values(MODULES).reduce((s,m)=>s+m.lessons.length,0);
+
+/* ============================================================
+   UTIL
+   ============================================================ */
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>el.classList.remove('show'),2200);
+}
+function pad2(n){return String(n).padStart(2,'0')}
+
+/* ============================================================
+   RENDER LESSONS
+   ============================================================ */
+function lessonHTML(moduleId, lesson, idx){
+  const id = `${moduleId}-${lesson.id}`;
+  const done = store.completed.includes(id);
+  return `<div class="lesson ${done?'complete':''}" data-lesson="${id}">
+    <button class="lesson-head">
+      <span class="lesson-num">${pad2(idx+1)}</span>
+      <span class="lesson-title">${lesson.t}</span>
+      <span class="lesson-check" data-complete="${id}" role="button" aria-label="Mark complete" tabindex="0"></span>
+      <span class="lesson-arrow">+</span>
+    </button>
+    <div class="lesson-body"><p>${lesson.b}</p></div>
+  </div>`;
+}
+
+function renderLessons(moduleId, container){
+  const mod = MODULES[moduleId];
+  if(!mod || !container) return;
+  container.innerHTML = mod.lessons.map((l,i)=>lessonHTML(moduleId,l,i)).join('');
+  container.onclick = (e)=>{
+    const check = e.target.closest('.lesson-check');
+    if(check){
+      e.stopPropagation();
+      toggleComplete(check.dataset.complete);
+      return;
+    }
+    const head = e.target.closest('.lesson-head');
+    if(head){
+      head.parentElement.classList.toggle('open');
+    }
+  };
+}
+
+function toggleComplete(id){
+  const i = store.completed.indexOf(id);
+  if(i>=0){ store.completed.splice(i,1); toast('Lesson unmarked'); }
+  else { store.completed.push(id); toast('Lesson completed ✓'); }
+  saveStore();
+  document.querySelectorAll(`[data-lesson="${id}"]`).forEach(el=>{
+    el.classList.toggle('complete', store.completed.includes(id));
+  });
+  updateProgressUI();
+}
+
+/* ============================================================
+   PROGRESS UI
+   ============================================================ */
+function updateProgressUI(){
+  const done = store.completed.length;
+  const pct = Math.round((done / TOTAL_LESSONS) * 100);
+  const ring = document.getElementById('progressRing');
+  if(ring) ring.style.strokeDashoffset = 314.16 * (1 - done/TOTAL_LESSONS);
+  const pctEl = document.getElementById('progressPct');
+  if(pctEl) pctEl.textContent = pct + '%';
+  const sl = document.getElementById('statLessons');
+  const st = document.getElementById('statTotal');
+  const sr = document.getElementById('statRecipes');
+  const ss = document.getElementById('statStreak');
+  const slev = document.getElementById('statLevel');
+  if(sl) sl.textContent = done;
+  if(st) st.textContent = TOTAL_LESSONS;
+  if(sr) sr.textContent = store.recipes.length;
+  if(ss) ss.textContent = store.streak || 1;
+  if(slev) slev.textContent = pct < 30 ? 'Beginner' : pct < 70 ? 'Intermediate' : pct < 100 ? 'Advanced' : 'Master';
+
+  // Badges
+  const badges = [
+    {id:'first', label:'First Lesson', earned: done >= 1, icon:'sparkles'},
+    {id:'ten', label:'10 Lessons', earned: done >= 10, icon:'star'},
+    {id:'half', label:'Halfway', earned: done >= Math.floor(TOTAL_LESSONS/2), icon:'award'},
+    {id:'all', label:'All Lessons', earned: done >= TOTAL_LESSONS, icon:'crown'},
+    {id:'recipes', label:'Recipe Collector', earned: store.recipes.length >= 3, icon:'book-open'},
+    {id:'streak3', label:'3-Day Streak', earned: (store.streak||0) >= 3, icon:'flame'}
+  ];
+  const row = document.getElementById('badgesRow');
+  if(row){
+    row.innerHTML = badges.map(b=>`
+      <span class="badge ${b.earned?'earned':''}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          ${b.icon==='sparkles'?'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>':''}
+          ${b.icon==='star'?'<path d="M12 2l3 6.5 7 .9-5 4.9 1.2 7L12 18l-6.2 3.3L7 14.3 2 9.4l7-.9L12 2z"/>':''}
+          ${b.icon==='award'?'<circle cx="12" cy="8" r="6"/><path d="M8.2 13.2 7 22l5-3 5 3-1.2-8.8"/>':''}
+          ${b.icon==='crown'?'<path d="M2 18h20M4 18l1-9 5 4 2-6 2 6 5-4 1 9"/>':''}
+          ${b.icon==='book-open'?'<path d="M2 4h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-2H2V4zM22 4h-7a3 3 0 0 0-3 3v13a3 3 0 0 1 3-2h7V4z"/>':''}
+          ${b.icon==='flame'?'<path d="M12 2c2 4 4 5 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-7z"/>':''}
+        </svg>
+        ${b.label}
+      </span>
+    `).join('');
+  }
+  const certBtn = document.getElementById('certBtn');
+  const certNote = document.getElementById('certNote');
+  if(certBtn){
+    certBtn.disabled = done < TOTAL_LESSONS;
+    if(certNote){
+      certNote.textContent = done < TOTAL_LESSONS
+        ? `Complete all lessons to unlock your certificate (${done}/${TOTAL_LESSONS}).`
+        : 'Your certificate is unlocked. Congratulations, barista!';
+    }
+  }
+}
+
+/* ============================================================
+   RECIPES
+   ============================================================ */
+function renderRecipes(){
+  const grid = document.getElementById('recipesGrid');
+  if(!grid) return;
+  grid.innerHTML = RECIPES.map(r=>`
+    <div class="recipe-card" data-recipe="${r.id}">
+      <div class="recipe-inner">
+        <div class="recipe-face recipe-front">
+          <div class="recipe-art">${r.art}</div>
+          <div class="recipe-front-info">
+            <span class="recipe-cat">${r.category}</span>
+            <h3>${r.name}</h3>
+            <p>${r.short}</p>
+            <button class="btn btn-primary recipe-view-btn">View Recipe →</button>
+          </div>
+        </div>
+        <div class="recipe-face recipe-back">
+          <div class="recipe-back-head">
+            <h3>${r.name}</h3>
+            <span class="recipe-diff">${r.difficulty}</span>
+          </div>
+          <div class="recipe-specs">
+            <div><span>Dose</span><strong>${r.dose}</strong></div>
+            <div><span>Yield</span><strong>${r.yield}</strong></div>
+            <div><span>Ratio</span><strong>${r.ratio}</strong></div>
+            <div><span>Time</span><strong>${r.time}</strong></div>
+            <div><span>Temp</span><strong>${r.temp}</strong></div>
+            <div><span>Cup</span><strong>${r.cup}</strong></div>
+          </div>
+          <div class="recipe-section">
+            <h4>Ingredients</h4>
+            <ul>${r.ingredients.map(i=>`<li>${i}</li>`).join('')}</ul>
+          </div>
+          <div class="recipe-section">
+            <h4>Method</h4>
+            <ol>${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+          </div>
+          <div class="recipe-tips">
+            <h4>Barista Tips</h4>
+            <p>${r.tips}</p>
+          </div>
+          <button class="recipe-back-btn">← Back</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  grid.querySelectorAll('.recipe-card').forEach(card=>{
+    card.addEventListener('click',(e)=>{
+      if(e.target.closest('.recipe-back-btn')){
+        card.classList.remove('flipped');
+        return;
+      }
+      card.classList.toggle('flipped');
+      if(card.classList.contains('flipped')){
+        const id = card.dataset.recipe;
+        if(!store.recipes.includes(id)){
+          store.recipes.push(id);
+          saveStore();
+          updateProgressUI();
+        }
+      }
+    });
+  });
+}
+
+/* ============================================================
+   EQUIPMENT
+   ============================================================ */
+function renderEquipment(){
+  const grid = document.getElementById('equipGrid');
+  if(!grid) return;
+  grid.innerHTML = EQUIPMENT.map(e=>`
+    <div class="equip-card">
+      <div class="equip-icon"><i data-lucide="${e.icon}"></i></div>
+      <h4>${e.name}</h4>
+      <p>${e.desc}</p>
+    </div>
+  `).join('');
+  if(window.lucide) lucide.createIcons();
+}
+
+/* ============================================================
+   TOOLS
+   ============================================================ */
+function initTools(){
+  // Tabs
+  document.querySelectorAll('#toolsTabs .tool-tab').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('#toolsTabs .tool-tab').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tool-panel').forEach(p=>p.classList.remove('active'));
+      const panel = document.getElementById('tool-'+btn.dataset.tool);
+      if(panel) panel.classList.add('active');
+    });
+  });
+
+  // Ratio
+  const rDose=document.getElementById('ratio-dose'),
+        rYield=document.getElementById('ratio-yield'),
+        rTime=document.getElementById('ratio-time');
+  function calcRatio(){
+    const d=parseFloat(rDose.value)||0, y=parseFloat(rYield.value)||0, t=parseFloat(rTime.value)||0;
+    document.getElementById('ratio-out').textContent = d?`1 : ${(y/d).toFixed(2)}`:'—';
+    const ratio = d?y/d:0;
+    let s = 'Balanced espresso';
+    if(ratio<1.5) s='Ristretto — syrupy & intense';
+    else if(ratio>2.8) s='Lungo — long & lighter';
+    else if(ratio>2.2) s='Slightly long';
+    document.getElementById('ratio-strength').textContent = s;
+    document.getElementById('ratio-window').textContent = t<20?'Too fast — grind finer':t>32?'Too slow — grind coarser':'25–30 s window ✓';
+    document.getElementById('ratio-flow').textContent = t?`${(y/t).toFixed(2)} g/s`:'—';
+  }
+  [rDose,rYield,rTime].forEach(el=>el.addEventListener('input',calcRatio));
+  calcRatio();
+
+  // Water
+  const wC=document.getElementById('water-coffee'), wR=document.getElementById('water-ratio');
+  function calcWater(){
+    const c=parseFloat(wC.value)||0, r=parseFloat(wR.value)||15;
+    const w=c*r;
+    document.getElementById('water-out').textContent = `${Math.round(w)} g`;
+    document.getElementById('water-coffee-out').textContent = `${c} g`;
+    document.getElementById('water-cups').textContent = `${Math.max(1,Math.round(w/150))} cup${w>225?'s':''}`;
+  }
+  [wC,wR].forEach(el=>el.addEventListener('input',calcWater));
+  calcWater();
+
+  // V60
+  const vC=document.getElementById('v60-coffee'), vR=document.getElementById('v60-ratio');
+  function calcV60(){
+    const c=parseFloat(vC.value)||0, r=parseFloat(vR.value)||16;
+    document.getElementById('v60-water').textContent = `${Math.round(c*r)} g`;
+    document.getElementById('v60-bloom').textContent = `${Math.round(c*2)} g`;
+  }
+  [vC,vR].forEach(el=>el.addEventListener('input',calcV60));
+  calcV60();
+
+  // Milk
+  const mD=document.getElementById('milk-drink'), mE=document.getElementById('milk-espresso');
+  function calcMilk(){
+    const r=parseFloat(mD.value)||3, e=parseFloat(mE.value)||18;
+    const m=e*r;
+    document.getElementById('milk-out').textContent = `${Math.round(m)} ml`;
+    document.getElementById('milk-espresso-out').textContent = `${e} g`;
+    document.getElementById('milk-total').textContent = `${Math.round(m+e)} ml`;
+  }
+  [mD,mE].forEach(el=>el.addEventListener('input',calcMilk));
+  calcMilk();
+
+  // Timer
+  let timerRunning=false, timerStart=0, timerInt=null;
+  const tDisp=document.getElementById('timerDisplay');
+  function fmt(sec){
+    const m=Math.floor(sec/60), s=sec%60;
+    return `${pad2(m)}:${pad2(s)}`;
+  }
+  document.getElementById('timerStart').addEventListener('click',()=>{
+    if(timerRunning){
+      clearInterval(timerInt); timerRunning=false;
+      document.getElementById('timerStart').textContent='Start';
+      return;
+    }
+    timerStart=Date.now(); timerRunning=true;
+    document.getElementById('timerStart').textContent='Stop';
+    timerInt=setInterval(()=>{
+      const sec=Math.floor((Date.now()-timerStart)/1000);
+      tDisp.textContent=fmt(sec);
+    },200);
+  });
+  document.getElementById('timerReset').addEventListener('click',()=>{
+    clearInterval(timerInt); timerRunning=false;
+    tDisp.textContent='00:00';
+    document.getElementById('timerStart').textContent='Start';
+  });
+
+  // Troubleshooting
+  const troubles = {
+    sour:{title:'Sour / Sharp / Thin — Under-extracted', causes:['Grind too coarse','Shot time too short','Water too cool','Dose too low'], fixes:['Grind finer','Extend extraction 2–4 seconds','Raise temp to 93–96°C','Increase dose slightly']},
+    bitter:{title:'Bitter / Dry / Harsh — Over-extracted', causes:['Grind too fine','Shot time too long','Water too hot','Dose too high'], fixes:['Grind coarser','Shorten extraction','Lower temp to 90–92°C','Reduce dose']},
+    fast:{title:'Shot runs fast (<20s)', causes:['Grind too coarse','Under-dosed basket','Low resistance puck'], fixes:['Grind finer in small steps','Confirm 18g dose','Distribute evenly before tamp']},
+    slow:{title:'Shot runs slow (>35s)', causes:['Grind too fine','Over-dosed basket','Tamped too hard or uneven'], fixes:['Grind coarser','Use correct basket dose','Tamp level, not harder']},
+    channel:{title:'Channeling / Uneven flow', causes:['Poor distribution','Uneven tamp','Clumps in the grounds'], fixes:['Use WDT tool to break clumps','Tamp perfectly level','Check basket for damage']}
+  };
+  document.getElementById('troubleSelect').addEventListener('change',(e)=>{
+    const v=e.target.value, out=document.getElementById('troubleOut');
+    if(!v){out.innerHTML='<p>Select a symptom above to get causes and fixes.</p>';return;}
+    const t=troubles[v];
+    out.innerHTML = `<div style="padding:1.25rem;background:var(--bg);border-radius:14px;border:1px solid var(--border)">
+      <h4 style="font-size:1.1rem;margin-bottom:.75rem;color:var(--accent)">${t.title}</h4>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:.85rem">
+        <div><strong style="display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem">Causes</strong><ul style="padding-left:1.1rem">${t.causes.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+        <div><strong style="display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem">Fixes</strong><ul style="padding-left:1.1rem">${t.fixes.map(f=>`<li>${f}</li>`).join('')}</ul></div>
+      </div>
+    </div>`;
+  });
+
+  // Grind guide
+  const grRange=document.getElementById('grindRange'),
+        grMarker=document.getElementById('grindMarker'),
+        grInfo=document.getElementById('grindInfo');
+  const grData = [
+    {max:15,label:'Espresso',title:'Espresso',desc:'Fine, powdery grind. Recommended for espresso machines — 18g dose, 25–30 second extraction.'},
+    {max:30,label:'Moka Pot',title:'Moka Pot',desc:'Fine-medium grind. Works with stovetop Moka pot — 3–5 minute brew on medium heat.'},
+    {max:50,label:'AeroPress',title:'AeroPress',desc:'Medium-fine grind. Ideal for AeroPress — 1:30 brew with gentle pressure.'},
+    {max:70,label:'V60 / Chemex',title:'Pour-Over',desc:'Medium grind, like table salt. Perfect for V60 and Chemex — 2:30–4:00 brew time.'},
+    {max:85,label:'French Press',title:'French Press',desc:'Coarse grind, like breadcrumbs. 4-minute steep in a French press.'},
+    {max:100,label:'Cold Brew',title:'Cold Brew',desc:'Extra coarse grind. 12–18 hour steep in cold water — 1:8 ratio.'}
+  ];
+  function updateGrind(){
+    const v=parseInt(grRange.value);
+    grMarker.style.left=v+'%';
+    const d=grData.find(x=>v<=x.max)||grData[grData.length-1];
+    grMarker.setAttribute('data-label',d.label);
+    grInfo.innerHTML=`<h4 style="font-size:1.1rem;margin-bottom:.5rem;color:var(--accent)">${d.title}</h4><p style="font-size:.88rem;color:var(--muted);line-height:1.65">${d.desc}</p>`;
+  }
+  grRange.addEventListener('input',updateGrind);
+  updateGrind();
+}
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+const SEARCH_INDEX = [];
+function buildSearchIndex(){
+  Object.entries(MODULES).forEach(([mid,mod])=>{
+    mod.lessons.forEach(l=>{
+      SEARCH_INDEX.push({type:'Lesson', title:l.t, target:`[data-lesson="${mid}-${l.id}"]`});
+    });
+  });
+  RECIPES.forEach(r=>SEARCH_INDEX.push({type:'Recipe', title:r.name, target:`[data-recipe="${r.id}"]`}));
+  EQUIPMENT.forEach(e=>SEARCH_INDEX.push({type:'Equipment', title:e.name, target:'#equipment'}));
+  SEARCH_INDEX.push({type:'Tool', title:'Espresso Ratio Calculator', target:'#tools'});
+  SEARCH_INDEX.push({type:'Tool', title:'Coffee-to-Water Calculator', target:'#tools'});
+  SEARCH_INDEX.push({type:'Tool', title:'Brewing Timer', target:'#tools'});
+  SEARCH_INDEX.push({type:'Section', title:'About Barista Arman', target:'#about'});
+  SEARCH_INDEX.push({type:'Section', title:'Learning Dashboard', target:'#dashboard'});
+}
+function initSearch(){
+  const input=document.getElementById('searchInput');
+  const results=document.getElementById('searchResults');
+  if(!input) return;
+  input.addEventListener('input',()=>{
+    const q=input.value.trim().toLowerCase();
+    if(!q){results.classList.remove('show');return;}
+    const matches=SEARCH_INDEX.filter(x=>x.title.toLowerCase().includes(q)).slice(0,8);
+    if(!matches.length){
+      results.innerHTML=`<div style="padding:.75rem;color:var(--muted);font-size:.82rem">No results for "${q}"</div>`;
+    } else {
+      results.innerHTML=matches.map(m=>`<div class="search-result" data-target="${m.target}"><span class="sr-type">${m.type}</span><span>${m.title}</span></div>`).join('');
+    }
+    results.classList.add('show');
+  });
+  results.addEventListener('click',(e)=>{
+    const r=e.target.closest('.search-result');
+    if(!r) return;
+    const t=document.querySelector(r.dataset.target);
+    if(t){
+      t.scrollIntoView({behavior:'smooth',block:'center'});
+      if(t.classList.contains('lesson')) t.classList.add('open');
+    }
+    results.classList.remove('show');
+    input.value='';
+  });
+  document.addEventListener('click',(e)=>{
+    if(!e.target.closest('.search-wrap')) results.classList.remove('show');
+  });
+}
+
+/* ============================================================
+   NAV / MENU / THEME
+   ============================================================ */
+function initNav(){
+  const toggle=document.getElementById('menuToggle');
+  const links=document.getElementById('navLinks');
+  if(toggle){
+    toggle.addEventListener('click',()=>links.classList.toggle('open'));
+    links.addEventListener('click',(e)=>{if(e.target.tagName==='A')links.classList.remove('open');});
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',(e)=>{
+      const href=a.getAttribute('href');
+      if(href.length>1){
+        e.preventDefault();
+        const target=document.querySelector(href);
+        if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+      }
+    });
+  });
+  // Theme
+  const themeBtn=document.getElementById('themeToggle');
+  const savedTheme=localStorage.getItem('barista_theme');
+  if(savedTheme==='dark') document.body.classList.add('dark');
+  updateThemeIcon();
+  themeBtn.addEventListener('click',()=>{
+    document.body.classList.toggle('dark');
+    localStorage.setItem('barista_theme', document.body.classList.contains('dark')?'dark':'light');
+    updateThemeIcon();
+  });
+  function updateThemeIcon(){
+    const dark=document.body.classList.contains('dark');
+    themeBtn.innerHTML = dark
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  }
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+function initReveal(){
+  const els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return;}
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:.08});
+  els.forEach(e=>io.observe(e));
+}
+
+/* ============================================================
+   3D BARISTA (Three.js)
+   ============================================================ */
+function initBarista(){
+  const container=document.getElementById('barista-canvas');
+  if(!container || !window.THREE){ document.body.classList.add('no-three'); return; }
+
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(35,1,0.1,100);
+  camera.position.set(0,0.3,8);
+  camera.lookAt(0,0.2,0);
+
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setClearColor(0x000000,0);
+  container.appendChild(renderer.domElement);
+
+  // Lights
+  scene.add(new THREE.AmbientLight(0xffffff,0.55));
+  const key=new THREE.DirectionalLight(0xfff5e6,1.15);
+  key.position.set(3,6,5); scene.add(key);
+  const fill=new THREE.DirectionalLight(0xC58B51,0.55);
+  fill.position.set(-5,2,3); scene.add(fill);
+  const rim=new THREE.DirectionalLight(0xffffff,0.5);
+  rim.position.set(0,4,-6); scene.add(rim);
+
+  // Materials
+  const skin=new THREE.MeshStandardMaterial({color:0xe8b48c,roughness:0.65});
+  const shirt=new THREE.MeshStandardMaterial({color:0x304B3C,roughness:0.75});
+  const apron=new THREE.MeshStandardMaterial({color:0x593B2C,roughness:0.8});
+  const hairMat=new THREE.MeshStandardMaterial({color:0x2b1b12,roughness:0.85});
+  const dark=new THREE.MeshStandardMaterial({color:0x171412,roughness:0.5});
+  const white=new THREE.MeshStandardMaterial({color:0xfffdf8,roughness:0.6});
+  const caramel=new THREE.MeshStandardMaterial({color:0xC58B51,roughness:0.5});
+
+  const barista=new THREE.Group();
+  barista.position.y=0.35;
+  scene.add(barista);
+
+  // Torso
+  const torso=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.8,1.4,32),shirt);
+  torso.position.y=-0.7;
+  barista.add(torso);
+
+  // Apron (partial front)
+  const apronMesh=new THREE.Mesh(
+    new THREE.CylinderGeometry(0.64,0.82,1.15,32,1,true,-0.95,1.9),
+    apron
+  );
+  apronMesh.position.y=-0.68;
+  barista.add(apronMesh);
+
+  // Neck
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.22,0.22,16),skin);
+  neck.position.y=0.12;
+  barista.add(neck);
+
+  // Head group
+  const headGroup=new THREE.Group();
+  headGroup.position.y=0.74;
+  barista.add(headGroup);
+
+  const head=new THREE.Mesh(new THREE.SphereGeometry(0.52,32,32),skin);
+  headGroup.add(head);
+
+  // Hair cap
+  const hairCap=new THREE.Mesh(
+    new THREE.SphereGeometry(0.54,32,32,0,Math.PI*2,0,Math.PI*0.5),
+    hairMat
+  );
+  hairCap.position.y=0.05;
+  headGroup.add(hairCap);
+
+  // Fringe
+  const fringe=new THREE.Mesh(
+    new THREE.SphereGeometry(0.5,24,24,0,Math.PI*2,0,Math.PI*0.25),
+    hairMat
+  );
+  fringe.position.set(0,0.12,0.14);
+  headGroup.add(fringe);
+
+  // Eyes
+  const eyeGroupL=new THREE.Group();
+  eyeGroupL.position.set(-0.18,0.05,0.46);
+  const eyeL=new THREE.Mesh(new THREE.SphereGeometry(0.075,16,16),dark);
+  eyeGroupL.add(eyeL);
+  const hlL=new THREE.Mesh(new THREE.SphereGeometry(0.022,8,8),white);
+  hlL.position.set(0.02,0.03,0.06);
+  eyeGroupL.add(hlL);
+  headGroup.add(eyeGroupL);
+
+  const eyeGroupR=eyeGroupL.clone();
+  eyeGroupR.position.x=0.18;
+  headGroup.add(eyeGroupR);
+
+  // Eyebrows
+  const browGeo=new THREE.BoxGeometry(0.17,0.025,0.02);
+  const browL=new THREE.Mesh(browGeo,hairMat);
+  browL.position.set(-0.18,0.22,0.48);
+  browL.rotation.z=0.15;
+  headGroup.add(browL);
+  const browR=browL.clone();
+  browR.position.x=0.18;
+  browR.rotation.z=-0.15;
+  headGroup.add(browR);
+
+  // Nose
+  const nose=new THREE.Mesh(new THREE.SphereGeometry(0.06,16,16),skin);
+  nose.position.set(0,-0.02,0.5);
+  nose.scale.set(1,0.9,1.2);
+  headGroup.add(nose);
+
+  // Smile
+  const smile=new THREE.Mesh(
+    new THREE.TorusGeometry(0.13,0.025,8,24,Math.PI),
+    new THREE.MeshStandardMaterial({color:0x8b3a3a})
+  );
+  smile.position.set(0,-0.15,0.46);
+  smile.rotation.z=Math.PI;
+  headGroup.add(smile);
+
+  // Ears
+  const earL=new THREE.Mesh(new THREE.SphereGeometry(0.08,16,16),skin);
+  earL.position.set(-0.52,0.02,0);
+  earL.scale.set(0.6,1,0.8);
+  headGroup.add(earL);
+  const earR=earL.clone();
+  earR.position.x=0.52;
+  headGroup.add(earR);
+
+  // Arms
+  const armGroupL=new THREE.Group();
+  armGroupL.position.set(-0.72,-0.15,0);
+  const upperArmL=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.12,0.62,16),shirt);
+  upperArmL.position.y=-0.31;
+  armGroupL.add(upperArmL);
+  const forearmL=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.1,0.5,16),skin);
+  forearmL.position.y=-0.87;
+  armGroupL.add(forearmL);
+  const handL=new THREE.Mesh(new THREE.SphereGeometry(0.14,16,16),skin);
+  handL.position.y=-1.17;
+  armGroupL.add(handL);
+  armGroupL.rotation.z=0.35;
+  barista.add(armGroupL);
+
+  const armGroupR=armGroupL.clone();
+  armGroupR.position.x=0.72;
+  armGroupR.rotation.z=-0.35;
+  barista.add(armGroupR);
+
+  // Portafilter attached to right arm
+  const pfGroup=new THREE.Group();
+  const pfCup=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.18,0.09,24),dark);
+  const pfHandle=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.5,12),dark);
+  pfHandle.rotation.z=Math.PI/2;
+  pfHandle.position.set(0.32,0,0);
+  pfGroup.add(pfCup,pfHandle);
+  pfGroup.position.set(0.05,-1.22,0.15);
+  pfGroup.rotation.z=0.35;
+  armGroupR.add(pfGroup);
+
+  // Counter
+  const counter=new THREE.Mesh(
+    new THREE.BoxGeometry(3.8,0.15,1.3),
+    new THREE.MeshStandardMaterial({color:0x593B2C,roughness:0.85})
+  );
+  counter.position.y=-1.85;
+  barista.add(counter);
+
+  // Cup on counter
+  const cup=new THREE.Mesh(
+    new THREE.CylinderGeometry(0.16,0.13,0.22,20),
+    white
+  );
+  cup.position.set(0.95,-1.66,0.45);
+  barista.add(cup);
+
+  // Resize
+  function resize(){
+    const w=container.clientWidth, h=container.clientHeight;
+    if(!w||!h) return;
+    renderer.setSize(w,h);
+    camera.aspect=w/h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize',resize);
+
+  // Mouse follow
+  const mouse={x:0,y:0}, target={x:0,y:0};
+  window.addEventListener('mousemove',(e)=>{
+    target.x=(e.clientX/window.innerWidth)*2-1;
+    target.y=(e.clientY/window.innerHeight)*2-1;
+  });
+
+  // State
+  let state='greeting';
+  let stateTime=0;
+  let blinkTimer=0;
+  let nextBlink=2+Math.random()*3;
+  let blinkStart=-10;
+
+  document.querySelectorAll('[data-barista-action]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      state=btn.dataset.baristaAction;
+      stateTime=0;
+    });
+  });
+
+  // Animate
+  const clock=new THREE.Clock();
+  function animate(){
+    requestAnimationFrame(animate);
+    const dt=Math.min(clock.getDelta(),0.05);
+    const t=clock.getElapsedTime();
+    stateTime+=dt;
+
+    // Mouse smoothing
+    mouse.x+=(target.x-mouse.x)*0.08;
+    mouse.y+=(target.y-mouse.y)*0.08;
+
+    // Breathing
+    const breath=Math.sin(t*1.8)*0.02;
+    torso.scale.y=1+breath*0.4;
+    torso.scale.x=1-breath*0.1;
+    torso.scale.z=1-breath*0.1;
+    headGroup.position.y=0.74+breath*0.6;
+
+    // Head follow mouse
+    headGroup.rotation.y=mouse.x*0.35;
+    headGroup.rotation.x=mouse.y*0.22;
+    headGroup.rotation.z=Math.sin(t*0.8)*0.02;
+
+    // Blink
+    blinkTimer+=dt;
+    if(blinkTimer>nextBlink){
+      blinkTimer=0;
+      nextBlink=2+Math.random()*3.5;
+      blinkStart=t;
+    }
+    if(t-blinkStart<0.18){
+      const p=(t-blinkStart)/0.18;
+      const s=1-Math.sin(p*Math.PI)*0.92;
+      eyeGroupL.scale.y=s;
+      eyeGroupR.scale.y=s;
+    } else {
+      eyeGroupL.scale.y=1;
+      eyeGroupR.scale.y=1;
+    }
+
+    // Idle sway
+    const sway=Math.sin(t*1.4)*0.05;
+    armGroupL.rotation.x=sway*0.6;
+    armGroupR.rotation.x=-sway*0.6;
+
+    // State behavior
+    if(state==='greeting'){
+      if(stateTime<2.8){
+        armGroupR.rotation.z=-0.35-Math.sin(stateTime*8)*0.7;
+        armGroupR.rotation.x=-0.25;
+      } else { state='idle'; stateTime=0; }
+    }
+    else if(state==='teaching'){
+      armGroupL.rotation.z=0.35+Math.sin(t*3)*0.2;
+      armGroupL.rotation.x=-0.5+Math.sin(t*2)*0.2;
+      armGroupR.rotation.z=-0.35-Math.sin(t*3)*0.15;
+      armGroupR.rotation.x=-0.4;
+    }
+    else if(state==='espresso'){
+      armGroupR.rotation.x=-1.4+Math.sin(t*2)*0.06;
+      armGroupR.rotation.z=-0.3;
+      armGroupL.rotation.z=0.4;
+    }
+    else if(state==='pouring'){
+      armGroupR.rotation.x=-1.15+Math.sin(t*1.5)*0.15;
+      armGroupR.rotation.z=-0.15;
+      headGroup.rotation.x=0.3;
+    }
+    else if(state==='steaming'){
+      armGroupR.rotation.x=-0.8;
+      armGroupR.rotation.z=-0.6+Math.sin(t*4)*0.1;
+      headGroup.rotation.x=0.15;
+    }
+    else {
+      // idle — relax
+      armGroupL.rotation.z+=(0.35-armGroupL.rotation.z)*0.08;
+      armGroupR.rotation.z+=(-0.35-armGroupR.rotation.z)*0.08;
+      armGroupR.rotation.x+=(0-armGroupR.rotation.x)*0.08;
+      armGroupL.rotation.x+=(0-armGroupL.rotation.x)*0.08;
+    }
+
+    renderer.render(scene,camera);
+  }
+  animate();
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function init(){
+  updateStreak();
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  // Render modules
+  renderLessons('m1',document.getElementById('panel-m1'));
+  renderLessons('m2',document.getElementById('espressoPanel'));
+  renderLessons('m8',document.getElementById('panel-m8'));
+  renderLessons('m10',document.getElementById('panel-m10'));
+
+  // Espresso tabs
+  document.querySelectorAll('#espressoTabs .tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      document.querySelectorAll('#espressoTabs .tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      renderLessons(tab.dataset.module, document.getElementById('espressoPanel'));
+    });
+  });
+
+  renderRecipes();
+  renderEquipment();
+  initTools();
+  buildSearchIndex();
+  initSearch();
+  initNav();
+  initReveal();
+  updateProgressUI();
+  initBarista();
+}
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+else init();
+</script>
+</body>
+</html>
