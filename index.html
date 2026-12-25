@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Barista A–Z — The World of Coffee, Mastered | By Barista Arman</title>
+<title>Barista A–Z — The Art of Coffee, Mastered | By Barista Arman</title>
 <meta name="description" content="Barista A–Z by Barista Arman — a premium interactive coffee academy. Learn coffee science, espresso, milk steaming, latte art, manual brewing, recipes, tools, and professional barista skills.">
 <meta name="theme-color" content="#171412">
 <meta property="og:title" content="Barista A–Z — The World of Coffee, Mastered">
-<meta property="og:description" content="Learn the science. Master the craft. Create the perfect cup. By Barista Arman.">
+<meta property="og:description" content="Learn the science, techniques and creativity behind every perfect cup. By Barista Arman.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=1200&q=80">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,8 +23,7 @@
   "name":"Barista A–Z",
   "founder":{"@type":"Person","name":"Arman Sarwar"},
   "description":"Interactive coffee education platform teaching espresso, brewing, latte art, recipes and professional barista skills.",
-  "slogan":"Every Cup Has a Story. Learn to Make It Perfect.",
-  "sameAs":[]
+  "slogan":"Every Cup Has a Story. Learn to Make It Perfect."
 }
 </script>
 <style>
@@ -52,7 +51,6 @@ a{color:inherit;text-decoration:none}
 ::selection{background:var(--accent);color:#fff}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-/* SCROLL PROGRESS */
 #scrollProgress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:2001;transition:width .1s linear}
 
 /* NAV */
@@ -104,49 +102,54 @@ h2{font-size:clamp(2.2rem,4.5vw,3.6rem);margin-bottom:1rem}
 .btn-sm{padding:.55rem 1rem;font-size:.76rem}
 
 /* HERO */
-.hero{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:2rem;padding:9rem 4rem 4rem;max-width:1400px;margin:0 auto;position:relative}
-@media(max-width:900px){.hero{grid-template-columns:1fr;padding:7rem 1.5rem 3rem;gap:1rem;min-height:auto}}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:2rem;padding:8.5rem 4rem 3.5rem;max-width:1440px;margin:0 auto;position:relative}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding:6.5rem 1.25rem 2.5rem;gap:1.5rem;min-height:auto}}
 .hero-text{position:relative;z-index:2}
-.hero-credit{display:inline-flex;align-items:center;gap:.5rem;font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;padding:.4rem .9rem;border:1px solid var(--border);border-radius:999px;background:var(--surface)}
+.hero-credit{display:inline-flex;align-items:center;gap:.5rem;font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:1.25rem;padding:.4rem .9rem;border:1px solid var(--border);border-radius:999px;background:var(--surface)}
 .hero-credit::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.hero h1{font-size:clamp(2.6rem,6vw,5.4rem);font-weight:500;line-height:.98;letter-spacing:-.02em;margin-bottom:1rem}
+.hero h1{font-size:clamp(2.5rem,5.6vw,5rem);font-weight:500;line-height:.98;letter-spacing:-.02em;margin-bottom:1rem}
 .hero h1 em{font-style:italic;color:var(--accent);font-weight:400}
-.hero-tagline{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--accent);margin-bottom:1rem}
-.hero-sub{font-size:1.02rem;color:var(--muted);max-width:32rem;margin-bottom:1.75rem;line-height:1.75}
-.hero-cats{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.75rem}
-.hero-cats span{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted);padding:.35rem .75rem;border:1px solid var(--border);border-radius:999px;background:var(--surface)}
-.hero-buttons{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1.75rem}
-.hero-trust{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.5rem}
-.hero-trust span{display:inline-flex;align-items:center;gap:.4rem;font-size:.7rem;font-weight:600;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:.4rem .75rem;border-radius:999px}
-.hero-trust span::before{content:'✓';color:var(--accent);font-weight:800}
+.hero-tagline{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--accent);margin-bottom:1rem;line-height:1.4}
+.hero-sub{font-size:1rem;color:var(--muted);max-width:31rem;margin-bottom:1.75rem;line-height:1.75}
+.hero-buttons{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.hero-byline{display:inline-flex;align-items:center;gap:.6rem;font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
+.hero-byline::after{content:'';width:46px;height:1px;background:var(--accent)}
 .hero-stats{display:flex;gap:2rem;flex-wrap:wrap}
-.hero-stats div strong{font-family:var(--serif);font-size:1.6rem;color:var(--accent)}
-.hero-stats div small{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.hero-visual{position:relative;height:600px;display:flex;align-items:center;justify-content:center}
-@media(max-width:900px){.hero-visual{height:420px;order:-1}}
-#barista-canvas{width:100%;height:100%;position:relative;z-index:2}
-.hero-visual::before{content:'';position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(197,139,81,.32),transparent 70%);filter:blur(50px);z-index:0}
+.hero-stats div strong{font-family:var(--serif);font-size:1.55rem;color:var(--accent)}
+.hero-stats div small{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+.hero-visual{position:relative;height:640px;display:flex;align-items:center;justify-content:center;border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(197,139,81,.16),transparent 68%)}
+@media(max-width:900px){.hero-visual{height:480px;order:-1}}
+@media(max-width:520px){.hero-visual{height:420px}}
+#barista-canvas{position:absolute;inset:0;z-index:2;cursor:grab}
+.hero-visual::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(23,20,18,.22) 100%)}
+body.dark .hero-visual::after{background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.45) 100%)}
 .steam-overlay{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-.steam-overlay i{position:absolute;bottom:15%;width:60px;height:160px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,253,248,.28),transparent 70%);filter:blur(12px);animation:steamRise 6s ease-in-out infinite}
-.steam-overlay i:nth-child(1){left:38%;animation-delay:0s}
-.steam-overlay i:nth-child(2){left:48%;animation-delay:-2s;height:200px}
-.steam-overlay i:nth-child(3){left:58%;animation-delay:-4s}
-@keyframes steamRise{0%{transform:translateY(30px) scale(.8);opacity:0}30%{opacity:.8}100%{transform:translateY(-120px) scale(1.3);opacity:0}}
-.speech-bubble{position:absolute;top:8%;left:4%;z-index:5;background:var(--surface);border:1px solid var(--border);border-radius:16px 16px 16px 4px;padding:.65rem .95rem;font-size:.78rem;font-weight:600;color:var(--text);box-shadow:var(--shadow);max-width:210px;transition:opacity .3s;pointer-events:none}
+.steam-overlay i{position:absolute;bottom:26%;width:60px;height:160px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,253,248,.22),transparent 70%);filter:blur(14px);animation:steamRise 7s ease-in-out infinite}
+.steam-overlay i:nth-child(1){left:44%;animation-delay:0s}
+.steam-overlay i:nth-child(2){left:51%;animation-delay:-2.4s;height:200px}
+.steam-overlay i:nth-child(3){left:57%;animation-delay:-4.6s}
+@keyframes steamRise{0%{transform:translateY(30px) scale(.8);opacity:0}30%{opacity:.7}100%{transform:translateY(-130px) scale(1.3);opacity:0}}
+.speech-bubble{position:absolute;top:5%;left:3%;z-index:6;background:var(--surface);border:1px solid var(--border);border-radius:16px 16px 16px 4px;padding:.6rem .9rem;font-size:.76rem;font-weight:600;color:var(--text);box-shadow:var(--shadow);max-width:215px;transition:opacity .3s;pointer-events:none}
 .speech-bubble::after{content:'';position:absolute;bottom:-8px;left:18px;width:14px;height:14px;background:var(--surface);border-right:1px solid var(--border);border-bottom:1px solid var(--border);transform:rotate(45deg)}
-.barista-actions{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;gap:.4rem;z-index:6;flex-wrap:wrap;justify-content:center;width:100%}
-.barista-actions button{padding:.4rem .85rem;font-size:.7rem;font-weight:600;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--muted);transition:all .2s}
-.barista-actions button:hover,.barista-actions button.active{background:var(--accent);color:#171412;border-color:var(--accent)}
+.barista-actions{position:absolute;bottom:.75rem;left:50%;transform:translateX(-50%);display:flex;gap:.35rem;z-index:8;flex-wrap:wrap;justify-content:center;width:96%}
+.barista-actions button{padding:.42rem .78rem;font-size:.66rem;font-weight:700;letter-spacing:.02em;border-radius:999px;background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--border);color:var(--muted);transition:all .2s;backdrop-filter:blur(6px)}
+.barista-actions button:hover,.barista-actions button.active{background:var(--accent);color:#171412;border-color:var(--accent);transform:translateY(-1px)}
+.barista-loader{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;color:var(--muted);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;transition:opacity .6s;pointer-events:none}
+.barista-loader.hide{opacity:0}
+.barista-loader .spinner{width:36px;height:36px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .barista-fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:2}
-.barista-fallback svg{max-height:100%;width:auto}
+.barista-fallback svg{max-height:88%;width:auto}
 .no-three .barista-fallback{display:flex}
 .no-three #barista-canvas{display:none}
-.bean{position:absolute;width:34px;height:24px;pointer-events:none;opacity:.5;animation:float 9s ease-in-out infinite}
+.no-three .barista-loader{display:none}
+.bean{position:absolute;width:34px;height:24px;pointer-events:none;opacity:.45;animation:float 9s ease-in-out infinite;z-index:1}
 .bean svg{width:100%;height:100%}
 .bean-1{top:12%;left:5%;animation-delay:0s}
-.bean-2{top:70%;left:2%;animation-delay:-3s;width:26px}
-.bean-3{top:20%;right:6%;animation-delay:-5s;width:30px}
-.bean-4{bottom:10%;right:12%;animation-delay:-2s;width:22px}
+.bean-2{top:72%;left:2%;animation-delay:-3s;width:26px}
+.bean-3{top:18%;right:6%;animation-delay:-5s;width:30px}
+.bean-4{bottom:12%;right:10%;animation-delay:-2s;width:22px}
 @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(12deg)}}
 
 /* MODULES / LESSONS */
@@ -339,9 +342,6 @@ input[type=range]{accent-color:var(--accent)}
 .quiz-result{margin-top:1rem;font-size:.88rem;font-weight:600;color:var(--accent)}
 .quiz-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}
 
-/* CHECKLIST */
-.checklist-tabs .stage-btn{min-width:120px}
-
 /* MODAL / CERTIFICATE */
 .modal{position:fixed;inset:0;z-index:3000;background:rgba(23,20,18,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:1.25rem;overflow-y:auto}
 .modal.show{display:flex}
@@ -428,24 +428,15 @@ footer{background:var(--text);color:var(--bg);padding:4rem 4rem 2rem;margin-top:
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-text">
-    <div class="hero-credit">By Barista Arman</div>
-    <h1>The World of Coffee, <em>Mastered.</em></h1>
-    <div class="hero-tagline">Every Cup Has a Story. Learn to Make It Perfect.</div>
-    <p class="hero-sub">Learn the science. Master the craft. Create the perfect cup. From coffee beans to pulling espresso, steaming silky milk, and pouring latte art — everything you need to become a confident barista.</p>
-    <div class="hero-cats">
-      <span>Coffee Education</span><span>Brewing</span><span>Espresso</span><span>Latte Art</span>
-    </div>
+    <div class="hero-credit">Barista A–Z</div>
+    <h1>The Art of Coffee, <em>Mastered.</em></h1>
+    <div class="hero-tagline">Learn the science, techniques and creativity behind every perfect cup.</div>
+    <p class="hero-sub">From understanding coffee beans to pulling the perfect espresso, steaming silky milk and pouring beautiful latte art — everything you need to become a confident barista.</p>
     <div class="hero-buttons">
-      <a href="#basics" class="btn btn-primary">Start Learning →</a>
-      <a href="#recipes" class="btn btn-secondary">Explore Coffee Recipes</a>
-      <a href="#about" class="btn btn-secondary">Meet Your Barista</a>
+      <a href="#basics" class="btn btn-primary">START LEARNING</a>
+      <a href="#recipes" class="btn btn-secondary">EXPLORE RECIPES</a>
     </div>
-    <div class="hero-trust">
-      <span>Professional Barista Curriculum</span>
-      <span>Interactive Tools</span>
-      <span>Real Progress Tracking</span>
-      <span>Mobile Friendly</span>
-    </div>
+    <div class="hero-byline">By Barista Arman</div>
     <div class="hero-stats">
       <div><strong>10</strong><br><small>Modules</small></div>
       <div><strong id="heroLessons">90+</strong><br><small>Lessons</small></div>
@@ -453,14 +444,16 @@ footer{background:var(--text);color:var(--bg);padding:4rem 4rem 2rem;margin-top:
       <div><strong>8</strong><br><small>Tools</small></div>
     </div>
   </div>
-  <div class="hero-visual">
+
+  <div class="hero-visual" id="heroVisual">
     <div class="steam-overlay"><i></i><i></i><i></i></div>
     <div class="bean bean-1"><svg viewBox="0 0 60 40"><ellipse cx="30" cy="20" rx="28" ry="18" fill="#593B2C"/><path d="M8 20 Q30 8 52 20" stroke="#171412" stroke-width="2" fill="none"/></svg></div>
     <div class="bean bean-2"><svg viewBox="0 0 60 40"><ellipse cx="30" cy="20" rx="28" ry="18" fill="#593B2C"/><path d="M8 20 Q30 8 52 20" stroke="#171412" stroke-width="2" fill="none"/></svg></div>
     <div class="bean bean-3"><svg viewBox="0 0 60 40"><ellipse cx="30" cy="20" rx="28" ry="18" fill="#593B2C"/><path d="M8 20 Q30 8 52 20" stroke="#171412" stroke-width="2" fill="none"/></svg></div>
     <div class="bean bean-4"><svg viewBox="0 0 60 40"><ellipse cx="30" cy="20" rx="28" ry="18" fill="#593B2C"/><path d="M8 20 Q30 8 52 20" stroke="#171412" stroke-width="2" fill="none"/></svg></div>
     <div class="speech-bubble" id="baristaSpeech">Hi, I'm Barista Arman. Let's make great coffee.</div>
-    <div id="barista-canvas"></div>
+    <div id="barista-canvas" role="img" aria-label="Animated 3D barista Arman behind a specialty coffee counter"></div>
+    <div class="barista-loader" id="baristaLoader"><div class="spinner"></div><span>Preparing the bar…</span></div>
     <div class="barista-fallback">
       <svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg">
         <ellipse cx="150" cy="400" rx="95" ry="14" fill="#593B2C"/>
@@ -481,11 +474,11 @@ footer{background:var(--text);color:var(--bg);padding:4rem 4rem 2rem;margin-top:
       </svg>
     </div>
     <div class="barista-actions">
-      <button data-barista-action="greeting">Wave</button>
-      <button data-barista-action="teaching">Explain</button>
-      <button data-barista-action="espresso">Pull Shot</button>
-      <button data-barista-action="steaming">Steam Milk</button>
-      <button data-barista-action="pouring">Pour Art</button>
+      <button type="button" data-barista-action="greeting">Welcome Arman</button>
+      <button type="button" data-barista-action="teaching">Learn with Arman</button>
+      <button type="button" data-barista-action="espresso">Watch Espresso Preparation</button>
+      <button type="button" data-barista-action="steaming">Watch Milk Steaming</button>
+      <button type="button" data-barista-action="pouring">Watch Latte Art</button>
     </div>
   </div>
 </section>
@@ -833,7 +826,7 @@ footer{background:var(--text);color:var(--bg);padding:4rem 4rem 2rem;margin-top:
 
 <script>
 /* ============================================================
-   DATA
+   DATA (preserved from V1/V2)
    ============================================================ */
 const MODULES = {
   m1:{title:'Understanding Coffee',lessons:[
@@ -1094,7 +1087,6 @@ function updateStreak(){
   store.lastVisit = today;
   saveStore();
 }
-
 const TOTAL_LESSONS = Object.values(MODULES).reduce((s,m)=>s+m.lessons.length,0);
 const QUIZ_MODULE_IDS = ['m1','m2','m3','m4','m5','m6','m7','m8','m9','m10'];
 
@@ -1191,9 +1183,7 @@ function renderQuiz(mid,container){
       if(selected){
         if(parseInt(selected.value)===q.a){ score++; qEl.classList.add('correct'); }
         else qEl.classList.add('wrong');
-      } else {
-        qEl.classList.add('wrong');
-      }
+      } else qEl.classList.add('wrong');
     });
     const total=quiz.questions.length;
     const pct=Math.round((score/total)*100);
@@ -1510,7 +1500,7 @@ function initMilkDemo(container){
       const seed=(i*73+stage*19)%97;
       const x=80+(seed%80);
       const y=135+((seed*3)%60);
-      const r=stage===3?1.8:stage===2?2.5+ (seed%3):3.2;
+      const r=stage===3?1.8:stage===2?2.5+(seed%3):3.2;
       bubbles+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#FFFDF8" opacity="${stage===3?.75:.55}"/>`;
     }
     const liquid = stage===0?'#f5ede0':stage===1?'#f2e6d4':stage===2?'#efe2cd':'#f0e4d0';
@@ -1567,7 +1557,7 @@ function initLatteVisual(container){
     <h3>Latte Art Pour Visualizer</h3>
     <p>Choose a design and step through the pour stages.</p>
     <div class="stage-btns">
-      ${Object.keys(designs).map((k,i)=>`<button class="stage-btn ${k==='heart'?'active':''}" data-design="${k}">${designs[k].name}</button>`).join('')}
+      ${Object.keys(designs).map((k)=>`<button class="stage-btn ${k==='heart'?'active':''}" data-design="${k}">${designs[k].name}</button>`).join('')}
     </div>
     <div class="stage-btns" id="latteStages"></div>
     <div class="diagram-grid">
@@ -1580,9 +1570,7 @@ function initLatteVisual(container){
     const d=designs[design];
     stagesWrap.innerHTML=d.stages.map((s,i)=>`<button class="stage-btn ${i===stage?'active':''}" data-stage="${i}">${i+1}. ${s.t}</button>`).join('');
     stagesWrap.querySelectorAll('[data-stage]').forEach(b=>{
-      b.addEventListener('click',()=>{
-        stage=parseInt(b.dataset.stage); render();
-      });
+      b.addEventListener('click',()=>{ stage=parseInt(b.dataset.stage); render(); });
     });
   }
   function render(){
@@ -1810,7 +1798,6 @@ function initTools(){
     });
   });
 
-  // Ratio
   const rDose=document.getElementById('ratio-dose'), rYield=document.getElementById('ratio-yield'), rTime=document.getElementById('ratio-time');
   function calcRatio(){
     const d=parseFloat(rDose.value)||0, y=parseFloat(rYield.value)||0, t=parseFloat(rTime.value)||0;
@@ -1835,7 +1822,6 @@ function initTools(){
   [rDose,rYield,rTime].forEach(el=>el.addEventListener('input',calcRatio));
   calcRatio();
 
-  // Water
   const wC=document.getElementById('water-coffee'), wR=document.getElementById('water-ratio');
   function calcWater(){
     const c=parseFloat(wC.value)||0, r=parseFloat(wR.value)||15;
@@ -1847,7 +1833,6 @@ function initTools(){
   [wC,wR].forEach(el=>el.addEventListener('input',calcWater));
   calcWater();
 
-  // V60
   const vC=document.getElementById('v60-coffee'), vR=document.getElementById('v60-ratio');
   function calcV60(){
     const c=parseFloat(vC.value)||0, r=parseFloat(vR.value)||16;
@@ -1857,7 +1842,6 @@ function initTools(){
   [vC,vR].forEach(el=>el.addEventListener('input',calcV60));
   calcV60();
 
-  // Milk
   const mD=document.getElementById('milk-drink'), mE=document.getElementById('milk-espresso');
   function calcMilk(){
     const r=parseFloat(mD.value)||3, e=parseFloat(mE.value)||18;
@@ -1869,7 +1853,6 @@ function initTools(){
   [mD,mE].forEach(el=>el.addEventListener('input',calcMilk));
   calcMilk();
 
-  // Dose
   const dY=document.getElementById('dose-yield'), dR=document.getElementById('dose-ratio');
   function calcDose(){
     const y=parseFloat(dY.value)||0, r=parseFloat(dR.value)||2;
@@ -1881,7 +1864,6 @@ function initTools(){
   [dY,dR].forEach(el=>el.addEventListener('input',calcDose));
   calcDose();
 
-  // Timer
   let timerRunning=false, timerEnd=0, timerInterval=null, timerRemaining=0;
   const tDisp=document.getElementById('timerDisplay');
   function fmt(sec){const m=Math.floor(sec/60),s=sec%60;return `${pad2(m)}:${pad2(s)}`;}
@@ -1921,8 +1903,7 @@ function initTools(){
     document.getElementById('timerStart').textContent='Resume';
   }
   document.getElementById('timerStart').addEventListener('click',()=>{
-    if(timerRunning) pauseTimer();
-    else startTimer();
+    if(timerRunning) pauseTimer(); else startTimer();
   });
   document.getElementById('timerReset').addEventListener('click',()=>{
     clearInterval(timerInterval); timerRunning=false; timerRemaining=0;
@@ -1939,7 +1920,6 @@ function initTools(){
     });
   });
 
-  // Troubleshooting
   const troubles={
     sour:{title:'Sour / Sharp / Thin — Under-extracted',causes:['Grind too coarse','Shot time too short','Water too cool','Dose too low'],fixes:['Grind finer','Extend extraction 2–4 seconds','Raise temp to 93–96°C','Increase dose slightly']},
     bitter:{title:'Bitter / Dry / Harsh — Over-extracted',causes:['Grind too fine','Shot time too long','Water too hot','Dose too high'],fixes:['Grind coarser','Shorten extraction','Lower temp to 90–92°C','Reduce dose']},
@@ -1959,7 +1939,6 @@ function initTools(){
       </div></div>`;
   });
 
-  // Grind
   const grRange=document.getElementById('grindRange'), grMarker=document.getElementById('grindMarker'), grInfo=document.getElementById('grindInfo');
   const grData=[
     {max:15,label:'Espresso',title:'Espresso',desc:'Fine, powdery grind. Recommended for espresso machines — 18g dose, 25–30 second extraction.'},
@@ -2027,7 +2006,6 @@ function startChallenge(){
     updateProgressUI();
   });
 }
-
 function openCert(){
   const done=store.completed.length, quizzesDone=completedQuizzesCount();
   if(done<TOTAL_LESSONS || quizzesDone<QUIZ_MODULE_IDS.length){ toast('Complete all lessons and quizzes first'); return; }
@@ -2061,9 +2039,7 @@ function generateCert(){
   document.getElementById('certForm').style.display='none';
   document.getElementById('certActions').style.display='flex';
 }
-function printCert(){
-  window.print();
-}
+function printCert(){ window.print(); }
 function downloadCert(){
   const html=document.getElementById('certView').innerHTML;
   const full=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Barista A–Z Certificate</title><style>body{font-family:Georgia,serif;padding:40px;text-align:center;color:#171412} .cert-brand{letter-spacing:.2em;color:#C58B51;font-size:12px;font-weight:700} h2{font-size:32px} .cert-name{font-size:38px;color:#C58B51;font-style:italic;margin:15px 0} .cert-meta{font-size:14px;color:#593B2C;line-height:1.6} .cert-id{font-size:11px;letter-spacing:.12em;color:#593B2C;margin-top:20px}</style></head><body>${html}</body></html>`;
@@ -2151,7 +2127,6 @@ function initNav(){
       : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
   }
 }
-
 function initScrollUI(){
   const bar=document.getElementById('scrollProgress');
   const links=[...document.querySelectorAll('#navLinks a')];
@@ -2180,7 +2155,6 @@ function initScrollUI(){
     const t=document.getElementById('tools'); if(t) t.scrollIntoView({behavior:'smooth'});
   });
 }
-
 function initReveal(){
   const els=document.querySelectorAll('.reveal');
   if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return;}
@@ -2191,283 +2165,1456 @@ function initReveal(){
 }
 
 /* ============================================================
-   3D BARISTA ARMAN
+   BARISTA ARMAN — 3D CHARACTER & SPECIALTY CAFE (V2 FINAL)
    ============================================================ */
-function initBarista(){
-  const container=document.getElementById('barista-canvas');
-  const speech=document.getElementById('baristaSpeech');
-  if(!container||!window.THREE){ document.body.classList.add('no-three'); return; }
+function initBarista3D(){
+  const container = document.getElementById('barista-canvas');
+  const loaderEl  = document.getElementById('baristaLoader');
+  const speechEl  = document.getElementById('baristaSpeech');
+  const buttons   = Array.from(document.querySelectorAll('[data-barista-action]'));
+  if(!container) return;
+
+  const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const isMobile = window.innerWidth < 760 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'');
+
+  const fail = (msg) => {
+    document.body.classList.add('no-three');
+    if(loaderEl) loaderEl.style.display='none';
+    if(msg) toast(msg);
+  };
+  if(!window.THREE){ fail('3D preview unavailable on this device'); return; }
 
   let renderer;
   try{
-    renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  }catch(e){
-    document.body.classList.add('no-three'); return;
-  }
-  const scene=new THREE.Scene();
-  const camera=new THREE.PerspectiveCamera(35,1,0.1,100);
-  camera.position.set(0,0.3,8.2);
-  camera.lookAt(0,0.15,0);
+    renderer = new THREE.WebGLRenderer({ antialias: !isMobile, alpha: true, powerPreference:'high-performance' });
+  }catch(err){ fail('WebGL unavailable'); return; }
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-  renderer.setClearColor(0x000000,0);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  if(!isMobile){
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  }
   container.appendChild(renderer.domElement);
 
-  // Lights
-  scene.add(new THREE.AmbientLight(0xffffff,0.58));
-  const key=new THREE.DirectionalLight(0xfff5e6,1.15); key.position.set(3,6,5); scene.add(key);
-  const fill=new THREE.DirectionalLight(0xC58B51,0.55); fill.position.set(-5,2,3); scene.add(fill);
-  const rim=new THREE.DirectionalLight(0xffffff,0.55); rim.position.set(0,4,-6); scene.add(rim);
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x1b130e, 8.5, 18);
 
-  // Materials
-  const skin=new THREE.MeshStandardMaterial({color:0xe8b48c,roughness:0.65});
-  const shirt=new THREE.MeshStandardMaterial({color:0x304B3C,roughness:0.78});
-  const apron=new THREE.MeshStandardMaterial({color:0x593B2C,roughness:0.82});
-  const hairMat=new THREE.MeshStandardMaterial({color:0x2b1b12,roughness:0.85});
-  const dark=new THREE.MeshStandardMaterial({color:0x171412,roughness:0.5});
-  const white=new THREE.MeshStandardMaterial({color:0xfffdf8,roughness:0.6});
-  const caramel=new THREE.MeshStandardMaterial({color:0xC58B51,roughness:0.5});
-  const steamMat=new THREE.MeshBasicMaterial({color:0xfffdf8,transparent:true,opacity:0.35});
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+  camera.position.set(0.55, 1.48, 6.4);
+  camera.lookAt(0.05, 1.24, 0);
 
-  const barista=new THREE.Group();
-  barista.position.y=0.35;
-  scene.add(barista);
+  const V = (x,y,z)=>new THREE.Vector3(x,y,z);
 
-  // Torso
-  const torso=new THREE.Mesh(new THREE.CylinderGeometry(0.6,0.8,1.45,32),shirt);
-  torso.position.y=-0.72;
-  barista.add(torso);
+  /* ---------- MATERIALS ---------- */
+  const M = {
+    skin:      new THREE.MeshStandardMaterial({color:0xe8b48c, roughness:0.62}),
+    hair:      new THREE.MeshStandardMaterial({color:0x241812, roughness:0.72}),
+    shirt:     new THREE.MeshStandardMaterial({color:0xefe3cf, roughness:0.88}),
+    apron:     new THREE.MeshStandardMaterial({color:0x3a2418, roughness:0.92, side:THREE.DoubleSide}),
+    apronDark: new THREE.MeshStandardMaterial({color:0x2b1a11, roughness:0.9}),
+    trouser:   new THREE.MeshStandardMaterial({color:0x2a211c, roughness:0.9}),
+    shoe:      new THREE.MeshStandardMaterial({color:0x141110, roughness:0.6}),
+    eyeWhite:  new THREE.MeshStandardMaterial({color:0xf7f2ea, roughness:0.35}),
+    iris:      new THREE.MeshStandardMaterial({color:0x4a2c18, roughness:0.3}),
+    pupil:     new THREE.MeshStandardMaterial({color:0x0b0807, roughness:0.2}),
+    gloss:     new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.1, emissive:0xffffff, emissiveIntensity:0.5}),
+    mouth:     new THREE.MeshStandardMaterial({color:0x7a3b34, roughness:0.6}),
+    mouthDark: new THREE.MeshStandardMaterial({color:0x3a1613, roughness:0.8}),
+    metal:     new THREE.MeshStandardMaterial({color:0xb9b9bd, metalness:0.85, roughness:0.32}),
+    darkMetal: new THREE.MeshStandardMaterial({color:0x2a2a2e, metalness:0.75, roughness:0.4}),
+    copper:    new THREE.MeshStandardMaterial({color:0xC58B51, metalness:0.7, roughness:0.35}),
+    black:     new THREE.MeshStandardMaterial({color:0x1a1a1c, roughness:0.55}),
+    wood:      new THREE.MeshStandardMaterial({color:0x6b4a2f, roughness:0.75}),
+    cream:     new THREE.MeshStandardMaterial({color:0xf5efe5, roughness:0.6, side:THREE.DoubleSide}),
+    green:     new THREE.MeshStandardMaterial({color:0x304B3C, roughness:0.8}),
+    coffee:    new THREE.MeshStandardMaterial({color:0x3a2415, roughness:0.4}),
+    crema:     new THREE.MeshStandardMaterial({color:0xc9a06a, roughness:0.5}),
+    milk:      new THREE.MeshStandardMaterial({color:0xfdf8ef, roughness:0.5}),
+    wall:      new THREE.MeshStandardMaterial({color:0x3b2a1f, roughness:0.95}),
+    slat:      new THREE.MeshStandardMaterial({color:0x4a3526, roughness:0.85}),
+    floorMat:  new THREE.MeshStandardMaterial({color:0x2a1d15, roughness:0.88}),
+    bulb:      new THREE.MeshStandardMaterial({color:0xffd9a0, emissive:0xffb060, emissiveIntensity:1.6, roughness:0.4}),
+    steam:     new THREE.MeshBasicMaterial({color:0xfffdf8, transparent:true, opacity:0.32, depthWrite:false})
+  };
+
+  /* ---------- LIGHTS ---------- */
+  scene.add(new THREE.AmbientLight(0xfff2e2, 0.34));
+  scene.add(new THREE.HemisphereLight(0xffe6c4, 0x2a1b12, 0.55));
+
+  const key = new THREE.DirectionalLight(0xffe9c9, 1.55);
+  key.position.set(2.6, 4.4, 3.6);
+  key.castShadow = !isMobile;
+  if(key.castShadow){
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.camera.near = 1; key.shadow.camera.far = 12;
+    key.shadow.camera.left = -2.6; key.shadow.camera.right = 2.6;
+    key.shadow.camera.top = 3.2; key.shadow.camera.bottom = -1.2;
+    key.shadow.bias = -0.0009;
+  }
+  scene.add(key);
+
+  const rim = new THREE.DirectionalLight(0xffc98a, 0.75);
+  rim.position.set(-3, 2.4, -3.5);
+  scene.add(rim);
+
+  const fill = new THREE.DirectionalLight(0xbfd4ff, 0.28);
+  fill.position.set(-2, 1.5, 4);
+  scene.add(fill);
+
+  /* ---------- CAFE ENVIRONMENT ---------- */
+  const cafe = new THREE.Group();
+  scene.add(cafe);
+
+  // Floor
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(18, 18), M.floorMat);
+  floor.rotation.x = -Math.PI/2;
+  floor.receiveShadow = true;
+  cafe.add(floor);
+
+  // Back wall
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(18, 7), M.wall);
+  wall.position.set(0, 3.5, -2.7);
+  cafe.add(wall);
+
+  // Wooden slats
+  const slatStep = isMobile ? 1.1 : 0.55;
+  for(let i=-8;i<=8;i++){
+    if(isMobile && i%2!==0) continue;
+    const slat = new THREE.Mesh(new THREE.BoxGeometry(0.06, 5.2, 0.05), M.slat);
+    slat.position.set(i*slatStep, 2.3, -2.64);
+    cafe.add(slat);
+  }
+
+  // Pendant lamps
+  const lampXs = isMobile ? [-1.5, 1.5] : [-1.7, 0, 1.7];
+  lampXs.forEach(x=>{
+    const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.007,0.007,1.35,6), M.black);
+    cord.position.set(x, 3.35, 0.55); cafe.add(cord);
+    const shade = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.26, 18, 1, true), M.darkMetal);
+    shade.position.set(x, 2.62, 0.55); shade.rotation.x = Math.PI;
+    shade.material.side = THREE.DoubleSide;
+    cafe.add(shade);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10), M.bulb);
+    bulb.position.set(x, 2.52, 0.55); cafe.add(bulb);
+    const pl = new THREE.PointLight(0xffb066, 0.55, 7, 1.4);
+    pl.position.set(x, 2.45, 0.55);
+    cafe.add(pl);
+  });
+
+  // Back bar counter
+  const backCounter = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.92, 0.7), M.green);
+  backCounter.position.set(0, 0.46, -1.55);
+  cafe.add(backCounter);
+  const backTop = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.07, 0.82), M.wood);
+  backTop.position.set(0, 0.955, -1.55);
+  cafe.add(backTop);
+
+  // Back bar props: stacked cups, jars, plant
+  for(let i=0;i<3;i++){
+    for(let j=0;j<2;j++){
+      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.036,0.075,12), M.cream);
+      cup.position.set(-1.55 + i*0.13, 1.03 + j*0.072, -1.45);
+      cafe.add(cup);
+    }
+  }
+  for(let i=0;i<4;i++){
+    const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,0.2,12), new THREE.MeshStandardMaterial({color:0x8a6a45, roughness:0.35, transparent:true, opacity:0.85}));
+    jar.position.set(-0.55 + i*0.19, 1.09, -1.5);
+    cafe.add(jar);
+    const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.075,0.025,12), M.wood);
+    lid.position.set(-0.55 + i*0.19, 1.2, -1.5);
+    cafe.add(lid);
+  }
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.10,0.2,14), new THREE.MeshStandardMaterial({color:0xb56b45, roughness:0.8}));
+  pot.position.set(1.45, 1.09, -1.5); cafe.add(pot);
+  for(let i=0;i<6;i++){
+    const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), new THREE.MeshStandardMaterial({color:0x3f6b48, roughness:0.8}));
+    const a = i/6*Math.PI*2;
+    leaf.position.set(1.45 + Math.cos(a)*0.1, 1.28 + (i%2)*0.07, -1.5 + Math.sin(a)*0.1);
+    leaf.scale.set(1.2, 0.6, 0.9);
+    cafe.add(leaf);
+  }
+
+  // Wall shelves
+  [-1.35, 1.35].forEach(x=>{
+    const shelf = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.05, 0.24), M.wood);
+    shelf.position.set(x, 2.05, -2.5);
+    cafe.add(shelf);
+    for(let i=0;i<4;i++){
+      const item = new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.05,0.14,10), M.cream);
+      item.position.set(x - 0.4 + i*0.26, 2.15, -2.5);
+      cafe.add(item);
+    }
+  });
+
+  // Front counter
+  const counterTop = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.07, 0.8), M.wood);
+  counterTop.position.set(0, 0.965, 0.60);
+  counterTop.receiveShadow = true;
+  counterTop.castShadow = !isMobile;
+  cafe.add(counterTop);
+
+  const counterFront = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.92, 0.07), M.green);
+  counterFront.position.set(0, 0.48, 0.985);
+  cafe.add(counterFront);
+
+  const counterBackPanel = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.92, 0.05), new THREE.MeshStandardMaterial({color:0x263a2f, roughness:0.9}));
+  counterBackPanel.position.set(0, 0.48, 0.24);
+  cafe.add(counterBackPanel);
+
+  for(let i=-2;i<=2;i++){
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.86, 0.02), M.copper);
+    strip.position.set(i*0.62, 0.48, 1.025);
+    cafe.add(strip);
+  }
+  const kick = new THREE.Mesh(new THREE.BoxGeometry(3.45, 0.08, 0.78), M.black);
+  kick.position.set(0, 0.04, 0.60);
+  cafe.add(kick);
+
+  /* ---------- ESPRESSO MACHINE ---------- */
+  const machine = new THREE.Group();
+  machine.position.set(0.62, 1.0, 0.52);
+  cafe.add(machine);
+
+  const mBody = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.42, 0.40), M.darkMetal);
+  mBody.position.y = 0.21;
+  mBody.castShadow = !isMobile;
+  machine.add(mBody);
+
+  const mTopRail = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.03, 0.42), M.metal);
+  mTopRail.position.y = 0.435;
+  machine.add(mTopRail);
+
+  const mFront = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.30, 0.02), M.cream);
+  mFront.position.set(0, 0.26, -0.205);
+  machine.add(mFront);
+
+  const gaugeRing = new THREE.Mesh(new THREE.TorusGeometry(0.036, 0.007, 8, 20), M.copper);
+  gaugeRing.position.set(-0.11, 0.34, -0.218);
+  machine.add(gaugeRing);
+  const gaugeFace = new THREE.Mesh(new THREE.CircleGeometry(0.032, 20), M.cream);
+  gaugeFace.position.set(-0.11, 0.34, -0.219);
+  gaugeFace.rotation.y = Math.PI;
+  machine.add(gaugeFace);
+  const gaugeNeedle = new THREE.Mesh(new THREE.BoxGeometry(0.003, 0.03, 0.002), M.black);
+  gaugeNeedle.position.set(-0.11, 0.348, -0.222);
+  gaugeNeedle.rotation.z = 0.6;
+  machine.add(gaugeNeedle);
+
+  for(let i=0;i<3;i++){
+    const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.01,10), M.copper);
+    btn.rotation.x = Math.PI/2;
+    btn.position.set(0.02 + i*0.05, 0.30, -0.216);
+    machine.add(btn);
+  }
+
+  const groupHead = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.07, 0.09, 18), M.metal);
+  groupHead.position.set(0, 0.13, -0.21);
+  machine.add(groupHead);
+  const groupRing = new THREE.Mesh(new THREE.TorusGeometry(0.062, 0.012, 8, 20), M.darkMetal);
+  groupRing.rotation.x = Math.PI/2;
+  groupRing.position.set(0, 0.088, -0.21);
+  machine.add(groupRing);
+
+  const dripTray = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.035, 0.26), M.metal);
+  dripTray.position.set(0, 0.018, -0.22);
+  machine.add(dripTray);
+  const dripGrate = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.01, 0.2), M.darkMetal);
+  dripGrate.position.set(0, 0.038, -0.22);
+  machine.add(dripGrate);
+
+  // Steam wand (left side of machine, toward the barista)
+  const wandPivot = new THREE.Group();
+  wandPivot.position.set(-0.23, 0.30, -0.14);
+  machine.add(wandPivot);
+  const wandStem = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.16, 10), M.metal);
+  wandStem.position.set(0, -0.08, 0);
+  wandPivot.add(wandStem);
+  const wandArm = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.008, 0.09, 10), M.metal);
+  wandArm.position.set(-0.02, -0.175, -0.01);
+  wandArm.rotation.z = 0.9;
+  wandPivot.add(wandArm);
+  const wandTip = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.011, 0.03, 10), M.black);
+  wandTip.position.set(-0.055, -0.2, -0.02);
+  wandPivot.add(wandTip);
+
+  // Cup warmer cups on machine top
+  for(let i=0;i<3;i++){
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.032,0.065,12), M.cream);
+    c.position.set(-0.14 + i*0.13, 0.485, 0.06);
+    machine.add(c);
+  }
+
+  /* ---------- GRINDER ---------- */
+  const grinder = new THREE.Group();
+  grinder.position.set(-0.62, 1.0, 0.50);
+  cafe.add(grinder);
+
+  const gBody = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.44, 0.34), M.darkMetal);
+  gBody.position.y = 0.22;
+  gBody.castShadow = !isMobile;
+  grinder.add(gBody);
+
+  const gPanel = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.16, 0.02), M.cream);
+  gPanel.position.set(0, 0.28, -0.175);
+  grinder.add(gPanel);
+
+  const hopper = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.09, 0.2, 18), new THREE.MeshStandardMaterial({color:0x6b4a2f, roughness:0.4, transparent:true, opacity:0.9}));
+  hopper.position.y = 0.54;
+  grinder.add(hopper);
+  const hopperLid = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.145, 0.025, 18), M.black);
+  hopperLid.position.y = 0.65;
+  grinder.add(hopperLid);
+
+  const chute = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.05, 0.14), M.metal);
+  chute.position.set(0.06, 0.30, -0.19);
+  grinder.add(chute);
+
+  /* ---------- PORTAFILTER / TAMPER / PITCHER / CUP PROPS ---------- */
+  const IDENT = new THREE.Quaternion();
+
+  // PORTAFILTER (origin = handle grip point; handle along X; basket at +0.08 X)
+  const portafilter = new THREE.Group();
+  const pfHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.014, 0.13, 12), M.black);
+  pfHandle.rotation.z = Math.PI/2;
+  pfHandle.position.x = -0.055;
+  portafilter.add(pfHandle);
+  const pfHandleCap = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 8), M.black);
+  pfHandleCap.position.x = -0.125;
+  portafilter.add(pfHandleCap);
+  const pfNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.028, 0.05, 12), M.metal);
+  pfNeck.rotation.z = Math.PI/2;
+  pfNeck.position.x = 0.025;
+  portafilter.add(pfNeck);
+  const pfBasket = new THREE.Mesh(new THREE.CylinderGeometry(0.047, 0.041, 0.045, 20), M.metal);
+  pfBasket.position.x = 0.08;
+  portafilter.add(pfBasket);
+  const pfRim = new THREE.Mesh(new THREE.TorusGeometry(0.047, 0.006, 6, 20), M.metal);
+  pfRim.rotation.x = Math.PI/2;
+  pfRim.position.set(0.08, 0.022, 0);
+  portafilter.add(pfRim);
+  const pfSpout1 = new THREE.Mesh(new THREE.ConeGeometry(0.011, 0.03, 8), M.metal);
+  pfSpout1.position.set(0.08, -0.033, 0.014);
+  pfSpout1.rotation.x = Math.PI;
+  portafilter.add(pfSpout1);
+  const pfSpout2 = pfSpout1.clone();
+  pfSpout2.position.z = -0.014;
+  portafilter.add(pfSpout2);
+  const pfPuck = new THREE.Mesh(new THREE.CylinderGeometry(0.041, 0.041, 0.012, 20), M.coffee);
+  pfPuck.position.set(0.08, 0.012, 0);
+  pfPuck.visible = false;
+  portafilter.add(pfPuck);
+  scene.add(portafilter);
+
+  // TAMPER (origin = base center; holdOffset y=0.075)
+  const tamper = new THREE.Group();
+  const tBase = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.046, 0.018, 20), M.metal);
+  tBase.position.y = 0.009;
+  tamper.add(tBase);
+  const tNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.024, 12), M.metal);
+  tNeck.position.y = 0.03;
+  tamper.add(tNeck);
+  const tHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.021, 0.085, 14), M.wood);
+  tHandle.position.y = 0.08;
+  tamper.add(tHandle);
+  scene.add(tamper);
+
+  // PITCHER (origin = handle grip; body at +0.075 X; spout at +0.125 X, 0.115 Y)
+  const pitcher = new THREE.Group();
+  const pBody = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.046, 0.115, 18, 1, true), M.metal);
+  pBody.material.side = THREE.DoubleSide;
+  pBody.position.set(0.075, 0.0575, 0);
+  pitcher.add(pBody);
+  const pBottom = new THREE.Mesh(new THREE.CircleGeometry(0.046, 18), M.metal);
+  pBottom.rotation.x = -Math.PI/2;
+  pBottom.position.set(0.075, 0.0, 0);
+  pitcher.add(pBottom);
+  const pRim = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.005, 6, 20), M.metal);
+  pRim.rotation.x = Math.PI/2;
+  pRim.position.set(0.075, 0.115, 0);
+  pitcher.add(pRim);
+  const pSpout = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.05, 8), M.metal);
+  pSpout.position.set(0.122, 0.11, 0);
+  pSpout.rotation.z = -0.9;
+  pitcher.add(pSpout);
+  const pHandle = new THREE.Mesh(new THREE.TorusGeometry(0.036, 0.007, 6, 16, Math.PI*1.2), M.metal);
+  pHandle.position.set(0.005, 0.06, 0);
+  pHandle.rotation.z = -0.4;
+  pitcher.add(pHandle);
+  const pMilk = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.044, 0.01, 18), M.milk);
+  pMilk.position.set(0.075, 0.02, 0);
+  pMilk.visible = false;
+  pitcher.add(pMilk);
+  scene.add(pitcher);
+
+  // CUP (origin = base center; holdOffset (0, 0.03, -0.03))
+  const cup = new THREE.Group();
+  const cBody = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.034, 0.075, 20, 1, true), M.cream);
+  cBody.position.y = 0.0375;
+  cup.add(cBody);
+  const cBase = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.006, 20), M.cream);
+  cBase.position.y = 0.003;
+  cup.add(cBase);
+  const cHandle = new THREE.Mesh(new THREE.TorusGeometry(0.02, 0.005, 6, 14, Math.PI*1.3), M.cream);
+  cHandle.position.set(0.046, 0.042, 0);
+  cHandle.rotation.z = -Math.PI/2;
+  cup.add(cHandle);
+  const cLiquid = new THREE.Mesh(new THREE.CircleGeometry(0.033, 20), M.coffee);
+  cLiquid.rotation.x = -Math.PI/2;
+  cLiquid.position.y = 0.012;
+  cLiquid.visible = false;
+  cLiquid.material = M.coffee.clone();
+  cLiquid.material.depthWrite = false;
+  cup.add(cLiquid);
+  const cCrema = new THREE.Mesh(new THREE.CircleGeometry(0.033, 20), M.crema);
+  cCrema.rotation.x = -Math.PI/2;
+  cCrema.position.y = 0.013;
+  cCrema.visible = false;
+  cCrema.material = M.crema.clone();
+  cCrema.material.transparent = true;
+  cCrema.material.depthWrite = false;
+  cup.add(cCrema);
+  // heart art
+  const heartShape = new THREE.Shape();
+  heartShape.moveTo(0, 0.014);
+  heartShape.bezierCurveTo(0.014, 0.03, 0.036, 0.014, 0.018, -0.006);
+  heartShape.bezierCurveTo(0.009, -0.016, 0, -0.022, 0, -0.022);
+  heartShape.bezierCurveTo(0, -0.022, -0.009, -0.016, -0.018, -0.006);
+  heartShape.bezierCurveTo(-0.036, 0.014, -0.014, 0.03, 0, 0.014);
+  const cArt = new THREE.Mesh(new THREE.ShapeGeometry(heartShape), M.milk);
+  cArt.rotation.x = -Math.PI/2;
+  cArt.position.y = 0.0145;
+  cArt.visible = false;
+  cArt.material = M.milk.clone();
+  cArt.material.depthWrite = false;
+  cup.add(cArt);
+  scene.add(cup);
+
+  /* ---------- STREAMS & PARTICLES ---------- */
+  const streamGeo = new THREE.CylinderGeometry(0.0055, 0.0045, 1, 8, 1, true);
+  const espressoStreamMesh = new THREE.Mesh(streamGeo, new THREE.MeshStandardMaterial({color:0x4a2c16, roughness:0.3}));
+  espressoStreamMesh.visible = false;
+  scene.add(espressoStreamMesh);
+
+  const milkStreamMesh = new THREE.Mesh(streamGeo, new THREE.MeshStandardMaterial({color:0xfdf8ef, roughness:0.4}));
+  milkStreamMesh.visible = false;
+  scene.add(milkStreamMesh);
+
+  const steamParticles = [];
+  for(let i=0;i<12;i++){
+    const s = new THREE.Mesh(new THREE.SphereGeometry(0.02 + Math.random()*0.02, 6, 5), M.steam.clone());
+    s.visible = false;
+    s.userData = { life: Math.random(), speed: 0.35 + Math.random()*0.4, drift: Math.random()*Math.PI*2 };
+    scene.add(s);
+    steamParticles.push(s);
+  }
+  const groundsParticles = [];
+  for(let i=0;i<8;i++){
+    const g = new THREE.Mesh(new THREE.SphereGeometry(0.006, 5, 4), M.coffee);
+    g.visible = false;
+    g.userData = { life: Math.random() };
+    scene.add(g);
+    groundsParticles.push(g);
+  }
+
+  /* ---------- CHARACTER RIG ---------- */
+  const root = new THREE.Group();
+  root.position.set(0, 0, -0.05);
+  scene.add(root);
+
+  const hips = new THREE.Group();
+  hips.position.y = 0.95;
+  root.add(hips);
+
+  // legs (mostly hidden by counter)
+  [-1, 1].forEach(sx=>{
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.055, 0.92, 12), M.trouser);
+    leg.position.set(sx*0.09, -0.48, 0);
+    hips.add(leg);
+    const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.07, 0.2), M.shoe);
+    shoe.position.set(sx*0.09, -0.93, 0.04);
+    hips.add(shoe);
+  });
+
+  const torso = new THREE.Group();
+  hips.add(torso);
+
+  const torsoProfile = [
+    new THREE.Vector2(0.005, -0.02),
+    new THREE.Vector2(0.155, -0.02),
+    new THREE.Vector2(0.168, 0.06),
+    new THREE.Vector2(0.180, 0.18),
+    new THREE.Vector2(0.196, 0.31),
+    new THREE.Vector2(0.190, 0.40),
+    new THREE.Vector2(0.150, 0.455),
+    new THREE.Vector2(0.085, 0.480),
+    new THREE.Vector2(0.005, 0.490)
+  ];
+  const torsoMesh = new THREE.Mesh(new THREE.LatheGeometry(torsoProfile, 26), M.shirt);
+  torsoMesh.material.side = THREE.DoubleSide;
+  torsoMesh.scale.z = 0.74;
+  torsoMesh.castShadow = !isMobile;
+  torso.add(torsoMesh);
 
   // Apron
-  const apronMesh=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.82,1.2,32,1,true,-0.95,1.9),apron);
-  apronMesh.position.y=-0.7;
-  barista.add(apronMesh);
+  const apronProfile = [
+    new THREE.Vector2(0.203, 0.005),
+    new THREE.Vector2(0.207, 0.10),
+    new THREE.Vector2(0.210, 0.22),
+    new THREE.Vector2(0.207, 0.33),
+    new THREE.Vector2(0.198, 0.375)
+  ];
+  const apronMesh = new THREE.Mesh(new THREE.LatheGeometry(apronProfile, 24, -1.75, 3.5), M.apron);
+  apronMesh.scale.z = 0.77;
+  torso.add(apronMesh);
+
+  const bibProfile = [
+    new THREE.Vector2(0.200, 0.35),
+    new THREE.Vector2(0.190, 0.44),
+    new THREE.Vector2(0.150, 0.495)
+  ];
+  const bibMesh = new THREE.Mesh(new THREE.LatheGeometry(bibProfile, 18, -0.5, 1.0), M.apron);
+  bibMesh.scale.z = 0.80;
+  torso.add(bibMesh);
 
   // Apron straps
-  const strapGeo=new THREE.BoxGeometry(0.1,0.6,0.08);
-  const strapL=new THREE.Mesh(strapGeo,apron); strapL.position.set(-0.3,0.02,0.48); strapL.rotation.z=0.18; barista.add(strapL);
-  const strapR=new THREE.Mesh(strapGeo,apron); strapR.position.set(0.3,0.02,0.48); strapR.rotation.z=-0.18; barista.add(strapR);
-
-  // Badge
-  const badge=new THREE.Mesh(new THREE.BoxGeometry(0.32,0.2,0.05),caramel);
-  badge.position.set(0,-0.45,0.78);
-  barista.add(badge);
+  [-1, 1].forEach(sx=>{
+    const strap = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.02, 0.21), M.apronDark);
+    strap.position.set(sx*0.085, 0.505, -0.005);
+    strap.rotation.x = -0.16;
+    torso.add(strap);
+  });
+  // waist tie
+  const waistTie = new THREE.Mesh(new THREE.TorusGeometry(0.205, 0.012, 6, 26), M.apronDark);
+  waistTie.rotation.x = Math.PI/2;
+  waistTie.position.y = 0.045;
+  waistTie.scale.z = 0.77;
+  torso.add(waistTie);
+  // front pocket
+  const pocket = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.09, 0.012), M.apronDark);
+  pocket.position.set(0, 0.22, 0.163);
+  torso.add(pocket);
 
   // Neck
-  const neck=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.21,0.22,16),skin);
-  neck.position.y=0.12;
-  barista.add(neck);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.056, 0.13, 14), M.skin);
+  neck.position.y = 0.50;
+  torso.add(neck);
 
-  // Head group
-  const headGroup=new THREE.Group();
-  headGroup.position.y=0.76;
-  barista.add(headGroup);
-  const head=new THREE.Mesh(new THREE.SphereGeometry(0.52,32,32),skin);
-  headGroup.add(head);
+  // Head pivot
+  const headGroup = new THREE.Group();
+  headGroup.position.y = 0.56;
+  torso.add(headGroup);
 
-  // Hair
-  const hairCap=new THREE.Mesh(new THREE.SphereGeometry(0.54,32,32,0,Math.PI*2,0,Math.PI*0.5),hairMat);
-  hairCap.position.y=0.05; headGroup.add(hairCap);
-  const fringe=new THREE.Mesh(new THREE.SphereGeometry(0.5,24,24,0,Math.PI*2,0,Math.PI*0.25),hairMat);
-  fringe.position.set(0,0.12,0.14); headGroup.add(fringe);
+  const hg = new THREE.Group(); // head center
+  hg.position.y = 0.11;
+  headGroup.add(hg);
+
+  const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.155, 26, 22), M.skin);
+  headMesh.scale.set(1, 1.06, 0.96);
+  headMesh.castShadow = !isMobile;
+  hg.add(headMesh);
+
+  const jaw = new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 16), M.skin);
+  jaw.position.set(0, -0.075, 0.032);
+  jaw.scale.set(1.04, 0.86, 1.0);
+  hg.add(jaw);
+
+  [-1, 1].forEach(sx=>{
+    const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.05, 14, 12), M.skin);
+    cheek.position.set(sx*0.07, -0.03, 0.09);
+    cheek.scale.set(1, 0.9, 0.8);
+    hg.add(cheek);
+    const ear = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 10), M.skin);
+    ear.position.set(sx*0.152, -0.008, 0);
+    ear.scale.set(0.55, 1, 0.8);
+    hg.add(ear);
+  });
+
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 10), M.skin);
+  nose.position.set(0, -0.004, 0.152);
+  nose.scale.set(1, 0.85, 1.3);
+  hg.add(nose);
 
   // Eyes
-  const eyeGroupL=new THREE.Group(); eyeGroupL.position.set(-0.18,0.05,0.46);
-  const eyeL=new THREE.Mesh(new THREE.SphereGeometry(0.075,16,16),dark); eyeGroupL.add(eyeL);
-  const hlL=new THREE.Mesh(new THREE.SphereGeometry(0.022,8,8),white); hlL.position.set(0.02,0.03,0.06); eyeGroupL.add(hlL);
-  headGroup.add(eyeGroupL);
-  const eyeGroupR=eyeGroupL.clone(); eyeGroupR.position.x=0.18; headGroup.add(eyeGroupR);
+  const eyes = [];
+  [-1, 1].forEach(sx=>{
+    const eyeGroup = new THREE.Group();
+    eyeGroup.position.set(sx*0.057, 0.014, 0.113);
+    const sclera = new THREE.Mesh(new THREE.SphereGeometry(0.033, 18, 16), M.eyeWhite);
+    sclera.scale.z = 0.86;
+    eyeGroup.add(sclera);
+    const iris = new THREE.Mesh(new THREE.SphereGeometry(0.019, 16, 14), M.iris);
+    iris.position.z = 0.019;
+    eyeGroup.add(iris);
+    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.010, 12, 10), M.pupil);
+    pupil.position.z = 0.028;
+    eyeGroup.add(pupil);
+    const highlight = new THREE.Mesh(new THREE.SphereGeometry(0.0055, 8, 6), M.gloss);
+    highlight.position.set(sx*0.006 + 0.004, 0.008, 0.032);
+    eyeGroup.add(highlight);
+    hg.add(eyeGroup);
+    eyes.push(eyeGroup);
+  });
 
-  // Brows
-  const browGeo=new THREE.BoxGeometry(0.17,0.025,0.02);
-  const browL=new THREE.Mesh(browGeo,hairMat); browL.position.set(-0.18,0.22,0.48); browL.rotation.z=0.15; headGroup.add(browL);
-  const browR=browL.clone(); browR.position.x=0.18; browR.rotation.z=-0.15; headGroup.add(browR);
+  // Eyebrows
+  const brows = [];
+  [-1, 1].forEach(sx=>{
+    const brow = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.011, 0.013), M.hair);
+    brow.position.set(sx*0.058, 0.062, 0.121);
+    brow.rotation.z = -sx*0.14;
+    hg.add(brow);
+    brows.push(brow);
+  });
 
-  // Nose
-  const nose=new THREE.Mesh(new THREE.SphereGeometry(0.06,16,16),skin);
-  nose.position.set(0,-0.02,0.5); nose.scale.set(1,0.9,1.2); headGroup.add(nose);
+  // Mouth
+  const smileMesh = new THREE.Mesh(new THREE.TorusGeometry(0.030, 0.0052, 6, 16, Math.PI), M.mouth);
+  smileMesh.position.set(0, -0.060, 0.128);
+  smileMesh.rotation.z = Math.PI;
+  hg.add(smileMesh);
+  const mouthOpen = new THREE.Mesh(new THREE.CircleGeometry(0.023, 14), M.mouthDark);
+  mouthOpen.position.set(0, -0.064, 0.126);
+  mouthOpen.scale.y = 0.001;
+  hg.add(mouthOpen);
 
-  // Smile
-  const smile=new THREE.Mesh(new THREE.TorusGeometry(0.13,0.025,8,24,Math.PI),new THREE.MeshStandardMaterial({color:0x8b3a3a}));
-  smile.position.set(0,-0.15,0.46); smile.rotation.z=Math.PI; headGroup.add(smile);
+  // Hair
+  const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.164, 26, 18, 0, Math.PI*2, 0, Math.PI*0.62), M.hair);
+  hairCap.position.set(0, 0.012, 0);
+  hairCap.scale.set(1.0, 1.05, 1.0);
+  hg.add(hairCap);
+  const hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.150, 20, 16), M.hair);
+  hairBack.position.set(0, -0.012, -0.036);
+  hairBack.scale.set(1.0, 0.92, 0.95);
+  hg.add(hairBack);
+  const quiff = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 12), M.hair);
+  quiff.position.set(0.025, 0.112, 0.112);
+  quiff.scale.set(1.3, 0.75, 0.8);
+  quiff.rotation.z = -0.25;
+  hg.add(quiff);
+  const sideLock = new THREE.Mesh(new THREE.SphereGeometry(0.06, 14, 10), M.hair);
+  sideLock.position.set(-0.055, 0.098, 0.105);
+  sideLock.scale.set(1.1, 0.8, 0.85);
+  hg.add(sideLock);
+  [-1,1].forEach(sx=>{
+    const sideburn = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.085, 0.055), M.hair);
+    sideburn.position.set(sx*0.145, 0.012, 0.022);
+    hg.add(sideburn);
+  });
 
-  // Ears
-  const earL=new THREE.Mesh(new THREE.SphereGeometry(0.08,16,16),skin);
-  earL.position.set(-0.52,0.02,0); earL.scale.set(0.6,1,0.8); headGroup.add(earL);
-  const earR=earL.clone(); earR.position.x=0.52; headGroup.add(earR);
+  /* ---------- ARMS (2-bone IK) ---------- */
+  const L1 = 0.33, L2 = 0.30;
 
-  // Arms
-  const armGroupL=new THREE.Group(); armGroupL.position.set(-0.72,-0.15,0);
-  const upperArmL=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.12,0.62,16),shirt); upperArmL.position.y=-0.31; armGroupL.add(upperArmL);
-  const forearmL=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.1,0.5,16),skin); forearmL.position.y=-0.87; armGroupL.add(forearmL);
-  const handL=new THREE.Mesh(new THREE.SphereGeometry(0.14,16,16),skin); handL.position.y=-1.17; armGroupL.add(handL);
-  armGroupL.rotation.z=0.35; barista.add(armGroupL);
+  function buildArm(side){
+    const shoulder = new THREE.Group();
+    shoulder.position.set(side*0.205, 0.455, 0);
+    torso.add(shoulder);
 
-  const armGroupR=armGroupL.clone(); armGroupR.position.x=0.72; armGroupR.rotation.z=-0.35; barista.add(armGroupR);
+    const deltoid = new THREE.Mesh(new THREE.SphereGeometry(0.062, 16, 14), M.shirt);
+    deltoid.castShadow = !isMobile;
+    shoulder.add(deltoid);
 
-  // Portafilter right hand
-  const pfGroup=new THREE.Group();
-  const pfCup=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.18,0.09,24),dark);
-  const pfHandle=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.5,12),dark);
-  pfHandle.rotation.z=Math.PI/2; pfHandle.position.set(0.32,0,0);
-  pfGroup.add(pfCup,pfHandle); pfGroup.position.set(0.05,-1.22,0.15); pfGroup.rotation.z=0.35;
-  armGroupR.add(pfGroup);
+    const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.049, L1, 16), M.shirt);
+    upper.position.y = -L1/2;
+    upper.castShadow = !isMobile;
+    shoulder.add(upper);
 
-  // Pitcher (left hand)
-  const pitcherGroup=new THREE.Group();
-  const pitcherBody=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.13,0.28,16),new THREE.MeshStandardMaterial({color:0xb8b8b8,metalness:0.7,roughness:0.35}));
-  const pitcherHandle=new THREE.Mesh(new THREE.TorusGeometry(0.1,0.025,8,16,Math.PI),new THREE.MeshStandardMaterial({color:0xb8b8b8,metalness:0.7,roughness:0.35}));
-  pitcherHandle.rotation.z=Math.PI/2; pitcherHandle.position.set(0.16,0.02,0);
-  pitcherGroup.add(pitcherBody,pitcherHandle);
-  pitcherGroup.position.set(-0.04,-1.2,0.12);
-  armGroupL.add(pitcherGroup);
-  pitcherGroup.visible=false;
+    const elbow = new THREE.Group();
+    elbow.position.y = -L1;
+    shoulder.add(elbow);
 
-  // Counter
-  const counter=new THREE.Mesh(new THREE.BoxGeometry(3.9,0.16,1.35),new THREE.MeshStandardMaterial({color:0x593B2C,roughness:0.85}));
-  counter.position.y=-1.85; barista.add(counter);
+    const elbowBall = new THREE.Mesh(new THREE.SphereGeometry(0.049, 14, 12), M.skin);
+    elbow.add(elbowBall);
 
-  // Cup
-  const cup=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.13,0.22,20),white);
-  cup.position.set(0.95,-1.65,0.45); barista.add(cup);
-  const cupCoffee=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.12,0.04,20),new THREE.MeshStandardMaterial({color:0x6b4a2e}));
-  cupCoffee.position.set(0.95,-1.54,0.45); barista.add(cupCoffee);
+    const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.050, 0.013, 6, 16), M.shirt);
+    cuff.rotation.x = Math.PI/2;
+    cuff.position.y = -0.012;
+    elbow.add(cuff);
 
-  // Steam particles
-  const steamParticles=[];
-  for(let i=0;i<14;i++){
-    const s=new THREE.Mesh(new THREE.SphereGeometry(0.035+Math.random()*0.03,8,8),steamMat.clone());
-    s.position.set(0.95+(Math.random()-0.5)*0.18,-1.45+Math.random()*0.5,0.45+(Math.random()-0.5)*0.18);
-    s.userData={speed:0.18+Math.random()*0.25,offset:Math.random()*2};
-    barista.add(s); steamParticles.push(s);
-  }
+    const fore = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.036, L2, 16), M.skin);
+    fore.position.y = -L2/2;
+    fore.castShadow = !isMobile;
+    elbow.add(fore);
 
-  // Resize
-  function resize(){
-    const w=container.clientWidth,h=container.clientHeight;
-    if(!w||!h) return;
-    renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix();
-  }
-  resize(); window.addEventListener('resize',resize);
+    const hand = new THREE.Group();
+    hand.position.y = -L2;
+    elbow.add(hand);
 
-  // Mouse / gyro parallax
-  const mouse={x:0,y:0}, target={x:0,y:0};
-  window.addEventListener('mousemove',(e)=>{
-    target.x=(e.clientX/window.innerWidth)*2-1;
-    target.y=(e.clientY/window.innerHeight)*2-1;
-  },{passive:true});
-  window.addEventListener('deviceorientation',(e)=>{
-    if(typeof e.gamma==='number'&&typeof e.beta==='number'){
-      target.x=Math.max(-1,Math.min(1,e.gamma/35));
-      target.y=Math.max(-1,Math.min(1,(e.beta-45)/45));
+    const wrist = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 10), M.skin);
+    hand.add(wrist);
+
+    const palm = new THREE.Mesh(new THREE.BoxGeometry(0.070, 0.085, 0.034), M.skin);
+    palm.position.set(0, -0.052, 0.004);
+    palm.castShadow = !isMobile;
+    hand.add(palm);
+
+    const fingers = [];
+    const fx = [-0.026, -0.0088, 0.0088, 0.026];
+    for(let i=0;i<4;i++){
+      const f = new THREE.Group();
+      f.position.set(fx[i], -0.092, 0.004);
+      const seg = new THREE.Mesh(new THREE.BoxGeometry(0.0155, 0.05, 0.017), M.skin);
+      seg.position.y = -0.025;
+      f.add(seg);
+      hand.add(f);
+      fingers.push(f);
     }
-  },{passive:true});
+    const thumb = new THREE.Group();
+    thumb.position.set(side*0.036, -0.03, 0.016);
+    thumb.rotation.z = side*0.6;
+    const tseg = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.045, 0.018), M.skin);
+    tseg.position.y = -0.022;
+    thumb.add(tseg);
+    hand.add(thumb);
 
-  // State
-  let state='greeting', stateTime=0, blinkTimer=0, nextBlink=2+Math.random()*3, blinkStart=-10;
-  const speeches={
-    greeting:'Welcome! Tap a button and let’s make coffee.',
+    return {shoulder, elbow, hand, fingers, thumb, side};
+  }
+
+  const armL = buildArm(1);
+  const armR = buildArm(-1);
+
+  /* ---------- ANCHORS ---------- */
+  const A = {
+    pfLock:        {p: V(0.54, 1.135, 0.30), q: IDENT},
+    pfCounter:     {p: V(-0.30, 1.045, 0.26), q: IDENT},
+    tamperCounter: {p: V(0.06, 1.0, 0.26), q: IDENT},
+    pitcherCounter:{p: V(0.26, 1.0, 0.26), q: IDENT},
+    cupCounter:    {p: V(0.02, 1.0, 0.26), q: IDENT},
+    cupSpout:      {p: V(0.62, 1.0, 0.30), q: IDENT}
+  };
+  const WAND_TIP = V(0.39, 1.10, 0.34);
+  const GRIND_CHUTE = V(-0.56, 1.30, 0.34);
+
+  const REST_L = V(0.27, 1.07, 0.18);
+  const REST_R = V(-0.27, 1.07, 0.18);
+
+  /* ---------- POSE STATE ---------- */
+  const cur = {
+    rootX:0, rootY:0, rootYaw:0,
+    torsoX:0, torsoY:0, torsoZ:0,
+    headX:0, headY:0, headZ:0,
+    browUp:0, smile:0.5, talk:0,
+    hL: REST_L.clone(), hR: REST_R.clone(),
+    gripL:0.2, gripR:0.2,
+    wrxL:0, wryL:0, wrzL:0, wrxR:0, wryR:0, wrzR:0,
+    cupFill:0, cupArt:0, pfDose:0, pitcherMilk:0,
+    grinder:0, steam:0, espressoStream:0, milkStream:0,
+    propPF:'pfLock', propTamper:'tamperCounter', propPitcher:'pitcherCounter', propCup:'cupCounter',
+    pfRotX:0, pfRotY:0, pfRotZ:0,
+    cupRotX:0, cupRotY:0, cupRotZ:0,
+    pitcherRotX:0, pitcherRotY:0, pitcherRotZ:0,
+    focus: V(0,1.4,2)
+  };
+
+  const D = JSON.parse(JSON.stringify({
+    rootX:0, rootY:0, rootYaw:0,
+    torsoX:0, torsoY:0, torsoZ:0,
+    headX:0, headY:0, headZ:0,
+    browUp:0, smile:0.55, talk:0,
+    gripL:0.2, gripR:0.2,
+    wrxL:0, wryL:0, wrzL:0, wrxR:0, wryR:0, wrzR:0,
+    cupFill:0, cupArt:0, pfDose:0, pitcherMilk:0,
+    grinder:0, steam:0, espressoStream:0, milkStream:0,
+    propPF:'pfLock', propTamper:'tamperCounter', propPitcher:'pitcherCounter', propCup:'cupCounter',
+    pfRotX:0, pfRotY:0, pfRotZ:0,
+    cupRotX:0, cupRotY:0, cupRotZ:0,
+    pitcherRotX:0, pitcherRotY:0, pitcherRotZ:0
+  }));
+  D.hL = REST_L.clone();
+  D.hR = REST_R.clone();
+  D.focus = V(0,1.4,2);
+
+  /* ---------- ANIMATION HELPERS ---------- */
+  function easeSmooth(t){ t = Math.max(0, Math.min(1, t)); return t*t*(3-2*t); }
+  function seg(t, a, b){ return Math.max(0, Math.min(1, (t-a)/(b-a))); }
+  function sPath(keys, t){
+    if(t <= keys[0][0]) return keys[0][1];
+    for(let i=0;i<keys.length-1;i++){
+      const a = keys[i], b = keys[i+1];
+      if(t <= b[0]){
+        const k = easeSmooth((t-a[0])/(b[0]-a[0]));
+        return a[1] + (b[1]-a[1])*k;
+      }
+    }
+    return keys[keys.length-1][1];
+  }
+  function kfPath(keys, t){
+    if(t <= keys[0][0]) return keys[0][1].clone();
+    for(let i=0;i<keys.length-1;i++){
+      const a = keys[i], b = keys[i+1];
+      if(t <= b[0]){
+        const k = easeSmooth((t-a[0])/(b[0]-a[0]));
+        return a[1].clone().lerp(b[1], k);
+      }
+    }
+    return keys[keys.length-1][1].clone();
+  }
+
+  // Reusable vectors
+  const _S = new THREE.Vector3(), _f = new THREE.Vector3(), _pole = new THREE.Vector3();
+  const _axis = new THREE.Vector3(), _E = new THREE.Vector3(), _T = new THREE.Vector3();
+  const _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _pq = new THREE.Quaternion();
+  const DOWN = new THREE.Vector3(0,-1,0);
+  const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
+
+  function solveArm(arm, target, side){
+    arm.shoulder.getWorldPosition(_S);
+    _f.subVectors(target, _S);
+    let d = _f.length();
+    if(d < 1e-5){ _f.set(0,-1,0); d = 0.001; }
+    _f.divideScalar(d);
+    const maxD = L1 + L2 - 0.006;
+    const minD = Math.abs(L1 - L2) + 0.006;
+    d = Math.max(minD, Math.min(maxD, d));
+    _pole.set(side*0.55, -0.8, 0.15);
+    _pole.addScaledVector(_f, -_pole.dot(_f));
+    if(_pole.lengthSq() < 1e-6) _pole.set(0,-1,0);
+    _pole.normalize();
+    const cosA = (L1*L1 + d*d - L2*L2) / (2*L1*d);
+    const ang = Math.acos(Math.max(-1, Math.min(1, cosA)));
+    _axis.crossVectors(_f, _pole).normalize();
+    const upperDir = _f.clone().applyAxisAngle(_axis, ang);
+    _E.copy(_S).addScaledVector(upperDir, L1);
+    _T.copy(_S).addScaledVector(_f, d);
+    const lowerDir = _T.clone().sub(_E).normalize();
+    _q1.setFromUnitVectors(DOWN, upperDir);
+    arm.shoulder.parent.getWorldQuaternion(_pq);
+    arm.shoulder.quaternion.copy(_pq.clone().invert().multiply(_q1));
+    _q2.setFromUnitVectors(DOWN, lowerDir);
+    arm.elbow.quaternion.copy(_q1.clone().invert().multiply(_q2));
+  }
+
+  /* ---------- ACTIONS ---------- */
+  const SPEECH = {
+    idle:'Every cup has a story. Learn to make it perfect.',
+    greeting:'Welcome! I’m Barista Arman — let’s make great coffee.',
     teaching:'Coffee is a fruit — the cherry holds the bean. Let’s learn.',
     espresso:'18 grams in, 36 grams out, 25–30 seconds. Watch the crema.',
     steaming:'Stretch early, then vortex. Silky microfoam at 60–65°C.',
-    pouring:'Low and slow… pour a heart or a rosetta.',
-    idle:'Every cup has a story. Learn to make it perfect.'
+    pouring:'Low and slow… pour a heart or a rosetta.'
   };
-  function setState(s){
-    state=s; stateTime=0;
-    if(speech) speech.textContent=speeches[s]||speeches.idle;
-    document.querySelectorAll('[data-barista-action]').forEach(b=>b.classList.toggle('active',b.dataset.baristaAction===s));
-    pitcherGroup.visible = (s==='steaming'||s==='pouring');
+
+  const ACTIONS = {
+    idle: {
+      duration: 9999,
+      fn: (t, D) => {
+        D.hL.copy(REST_L); D.hR.copy(REST_R);
+        D.rootY = Math.sin(t*1.7)*0.004;
+        D.torsoX = 0.02 + Math.sin(t*1.7)*0.008;
+        D.headY = Math.sin(t*0.6)*0.06;
+        D.headX = Math.sin(t*0.45)*0.02;
+        D.smile = 0.55;
+        D.gripL = 0.25; D.gripR = 0.25;
+        D.propPF='pfLock'; D.propTamper='tamperCounter'; D.propPitcher='pitcherCounter'; D.propCup='cupCounter';
+      }
+    },
+
+    greeting: {
+      duration: 4.5,
+      onStart: ()=>{},
+      fn: (t, D) => {
+        D.rootYaw = sPath([[0,0],[0.6,-0.14],[3.6,-0.14],[4.4,0]], t);
+        D.headY  = sPath([[0,0],[0.5,-0.18],[3.6,-0.14],[4.4,0]], t);
+        D.headZ  = sPath([[0,0],[0.5,0.07],[3.6,0.07],[4.4,0]], t);
+        D.smile  = sPath([[0,0.5],[0.4,1],[3.8,1],[4.4,0.5]], t);
+        D.browUp = sPath([[0,0],[0.4,0.9],[3.8,0.7],[4.4,0]], t);
+        D.torsoY = D.rootYaw*0.5;
+        const keys = [
+          [0, REST_R], [0.7, V(-0.40,1.56,0.14)], [1.0, V(-0.40,1.58,0.14)],
+          [3.3, V(-0.40,1.58,0.14)], [3.9, V(-0.30,1.16,0.16)], [4.3, REST_R]
+        ];
+        const p = kfPath(keys, t);
+        if(t>1.0 && t<3.3){
+          p.x += Math.sin((t-1.0)*9.5)*0.075;
+          p.y += Math.sin((t-1.0)*4.7)*0.02;
+        }
+        D.hR.copy(p);
+        D.hL.copy(REST_L);
+        D.gripR = 0.1;
+        D.wrxR = -0.5; D.wrzR = -0.2;
+      }
+    },
+
+    teaching: {
+      duration: 9.0,
+      onStart: ()=>{},
+      fn: (t, D) => {
+        const period = 3.0;
+        const ph = (t/period)*Math.PI*2;
+        const r = V(-0.30 + Math.sin(ph)*0.10, 1.28 + Math.cos(ph*2)*0.05, 0.24);
+        const l = V( 0.30 + Math.sin(ph+Math.PI)*0.10, 1.28 + Math.cos((ph+Math.PI)*2)*0.05, 0.24);
+        D.hR.copy(r); D.hL.copy(l);
+        D.gripR = 0.15; D.gripL = 0.15;
+        D.torsoY = Math.sin(ph*0.5)*0.08;
+        D.torsoX = 0.05;
+        D.headY = Math.sin(ph*0.5)*0.15;
+        D.headX = Math.sin(ph)*0.06;
+        D.browUp = 0.5 + Math.sin(ph*2)*0.4;
+        D.smile = 0.7;
+        D.talk = (Math.sin(t*9)*0.5+0.5) * (Math.sin(t*1.3)>0 ? 1 : 0.35);
+        const k = easeSmooth(seg(t, 7.8, 8.8));
+        D.hR.lerp(REST_R, k); D.hL.lerp(REST_L, k);
+        D.smile = 0.5 + (1-k)*0.3;
+        D.talk *= (1-k);
+      }
+    },
+
+    espresso: {
+      duration: 19.0,
+      onStart: ()=>{ cur.cupFill=0; cur.cupArt=0; cur.pfDose=0; cur.pitcherMilk=0; },
+      fn: (t, D) => {
+        D.rootX = sPath([[0,0],[0.8,0.12],[1.9,0.10],[2.5,-0.12],[5.0,-0.12],[5.5,-0.05],[7.0,0.05],[7.6,0.14],[9.5,0.12],[10.2,0.08],[16,0.05],[19,0]], t);
+        D.torsoY = sPath([[0,0],[0.8,0.18],[1.9,0.10],[2.5,-0.25],[5.0,-0.25],[5.5,-0.10],[7.0,0.10],[7.6,0.22],[9.5,0.15],[10.2,0.10],[16,0.05],[19,0]], t);
+        D.torsoX = 0.06;
+        D.smile = 0.45;
+        D.browUp = sPath([[0,0],[9.8,0],[10.6,0.5],[14.5,0.5],[16,0.2],[19,0]], t);
+
+        // Left hand
+        const Lkeys = [
+          [0, REST_L],
+          [1.25, V(0.54,1.135,0.30)],
+          [1.55, V(0.54,1.21,0.30)],
+          [1.95, V(0.00,1.16,0.26)],
+          [2.15, V(0.00,1.16,0.26)],
+          [2.60, REST_L],
+          [4.90, REST_L],
+          [5.20, V(0.00,1.16,0.26)],
+          [7.00, V(0.00,1.16,0.26)],
+          [7.55, V(0.54,1.135,0.30)],
+          [7.75, V(0.54,1.135,0.30)],
+          [8.20, V(0.02,1.05,0.23)],
+          [8.45, V(0.02,1.05,0.23)],
+          [9.05, V(0.62,1.03,0.27)],
+          [9.25, V(0.62,1.03,0.27)],
+          [9.70, REST_L],
+          [15.60, REST_L],
+          [15.95, V(0.62,1.03,0.27)],
+          [16.50, V(0.26,1.13,0.30)],
+          [17.20, V(0.02,1.05,0.23)],
+          [17.40, V(0.02,1.05,0.23)],
+          [17.90, REST_L],
+          [19.00, REST_L]
+        ];
+        D.hL.copy(kfPath(Lkeys, t));
+
+        // Right hand
+        const Rkeys = [
+          [0, REST_R],
+          [1.70, V(0.00,1.16,0.26)],
+          [1.95, V(0.00,1.16,0.26)],
+          [2.60, V(-0.64,1.27,0.34)],
+          [4.80, V(-0.64,1.27,0.34)],
+          [5.20, V(0.00,1.16,0.26)],
+          [5.35, V(0.00,1.16,0.26)],
+          [5.80, V(-0.30,1.075,0.26)],
+          [6.05, V(-0.30,1.075,0.26)],
+          [6.35, V(0.08,1.29,0.26)],
+          [6.60, V(0.08,1.205,0.26)],
+          [6.85, V(0.08,1.29,0.26)],
+          [7.10, V(0.08,1.205,0.26)],
+          [7.35, V(0.08,1.29,0.26)],
+          [7.75, V(-0.30,1.075,0.26)],
+          [7.95, V(-0.30,1.075,0.26)],
+          [8.40, REST_R],
+          [19.00, REST_R]
+        ];
+        D.hR.copy(kfPath(Rkeys, t));
+
+        // Grips
+        D.gripL = sPath([[0,0.2],[1.15,0.2],[1.25,1],[2.10,1],[2.20,0.2],[5.10,0.2],[5.25,1],[7.70,1],[7.85,0.2],[8.15,0.2],[8.30,1],[9.20,1],[9.35,0.2],[15.90,0.2],[16.05,1],[17.35,1],[17.50,0.2],[19,0.2]], t);
+        D.gripR = sPath([[0,0.2],[1.85,0.2],[1.95,1],[5.30,1],[5.40,0.2],[5.75,0.2],[5.85,1],[7.90,1],[8.00,0.2],[19,0.2]], t);
+
+        // Prop ownership
+        D.propPF = t < 1.2 ? 'pfLock' : t < 2.0 ? 'handL' : t < 5.35 ? 'handR' : t < 7.9 ? 'handL' : 'pfLock';
+        D.propTamper = (t >= 5.9 && t < 7.95) ? 'handR' : 'tamperCounter';
+        D.propCup = t < 8.35 ? 'cupCounter' : t < 9.3 ? 'handL' : t < 15.95 ? 'cupSpout' : t < 17.45 ? 'handL' : 'cupCounter';
+
+        // Grinding
+        D.grinder = (t > 2.8 && t < 4.6) ? 1 : 0;
+        D.pfDose = sPath([[0,0],[3.0,0],[4.5,1],[19,1]], t);
+
+        // Cup fill & espresso stream
+        D.cupFill = sPath([[0,0],[10.3,0],[15.5,1],[19,1]], t);
+        D.espressoStream = (t > 10.2 && t < 15.7) ? 1 : 0;
+
+        // Presentation lift
+        const pres = seg(t, 16.5, 16.9);
+        D.headX = sPath([[0,0],[9.8,0],[10.4,0.12],[15.6,0.12],[16.5,0.02],[19,0]], t);
+      }
+    },
+
+    steaming: {
+      duration: 12.0,
+      onStart: ()=>{ cur.pitcherMilk = 0; },
+      fn: (t, D) => {
+        D.rootX = sPath([[0,0],[1.2,0.06],[7.0,0.06],[8.0,0]], t);
+        D.torsoY = sPath([[0,0],[1.5,0.14],[6.0,0.14],[7.0,0]], t);
+        D.torsoX = 0.05;
+        D.smile = 0.5;
+
+        const Lkeys = [
+          [0, REST_L],
+          [0.75, V(0.26,1.03,0.26)],
+          [1.10, V(0.26,1.10,0.28)],
+          [1.70, V(0.24,1.08,0.34)],
+          [5.50, V(0.24,1.08,0.34)],
+          [6.20, V(0.30,1.16,0.20)],
+          [6.80, V(0.26,1.04,0.26)],
+          [7.00, V(0.26,1.10,0.26)],
+          [7.20, V(0.26,1.04,0.26)],
+          [7.60, V(0.26,1.03,0.26)],
+          [7.85, V(0.26,1.03,0.26)],
+          [8.40, REST_L],
+          [12.00, REST_L]
+        ];
+        let hp = kfPath(Lkeys, t);
+        if(t > 1.8 && t < 5.4){
+          hp.x += Math.sin((t-1.8)*11)*0.012;
+          hp.z += Math.cos((t-1.8)*11)*0.012;
+        }
+        D.hL.copy(hp);
+        D.hR.copy(REST_R);
+        D.gripL = sPath([[0,0.2],[0.7,0.2],[0.85,1],[7.7,1],[7.9,0.2],[12,0.2]], t);
+        D.gripR = 0.2;
+
+        D.pitcherRotZ = sPath([[0,0],[1.4,0],[1.7,-0.35],[5.5,-0.35],[6.0,0],[12,0]], t);
+        D.pitcherRotY = (t>1.8&&t<5.4) ? Math.sin((t-1.8)*5.5)*0.12 : 0;
+
+        D.propPitcher = t < 0.85 ? 'pitcherCounter' : t < 7.85 ? 'handL' : 'pitcherCounter';
+        D.steam = (t > 2.2 && t < 5.8) ? 1 : 0;
+        D.pitcherMilk = sPath([[0,0],[2.2,0],[6.0,1],[12,1]], t);
+        D.browUp = (t>1.5&&t<6)?0.4:0;
+        D.headX = (t>1.5&&t<6)?0.14:0;
+      }
+    },
+
+    pouring: {
+      duration: 11.0,
+      onStart: ()=>{ cur.cupFill = 0.55; cur.cupArt = 0; cur.pitcherMilk = 1; },
+      fn: (t, D) => {
+        D.rootX = 0.04;
+        D.torsoY = 0.08;
+        D.torsoX = 0.05;
+        D.smile = 0.6;
+        D.browUp = sPath([[0,0],[5.6,0],[6.4,0.6],[8.4,0.4],[11,0]], t);
+
+        const Rkeys = [
+          [0, REST_R],
+          [0.80, V(0.02,1.03,0.23)],
+          [1.20, V(0.14,1.14,0.25)],
+          [3.00, V(0.14,1.14,0.25)],
+          [6.40, V(0.08,1.27,0.40)],
+          [7.60, V(0.08,1.27,0.40)],
+          [8.40, V(0.02,1.03,0.23)],
+          [8.65, V(0.02,1.03,0.23)],
+          [9.20, REST_R],
+          [11.00, REST_R]
+        ];
+        D.hR.copy(kfPath(Rkeys, t));
+
+        const Lkeys = [
+          [0, REST_L],
+          [0.80, V(0.26,1.03,0.26)],
+          [1.30, V(0.00,1.30,0.26)],
+          [2.40, V(0.00,1.24,0.26)],
+          [4.80, V(0.00,1.20,0.26)],
+          [5.40, V(0.02,1.26,0.22)],
+          [6.20, V(0.26,1.30,0.14)],
+          [7.80, V(0.26,1.03,0.26)],
+          [8.05, V(0.26,1.03,0.26)],
+          [8.60, REST_L],
+          [11.00, REST_L]
+        ];
+        let hp = kfPath(Lkeys, t);
+        if(t > 3.2 && t < 5.0){
+          hp.x += Math.sin((t-3.2)*14)*0.008;
+        }
+        D.hL.copy(hp);
+
+        D.gripR = sPath([[0,0.2],[0.75,0.2],[0.85,1],[8.55,1],[8.7,0.2],[11,0.2]], t);
+        D.gripL = sPath([[0,0.2],[0.75,0.2],[0.85,1],[7.95,1],[8.1,0.2],[11,0.2]], t);
+
+        D.propCup = t < 0.85 ? 'cupCounter' : t < 8.7 ? 'handR' : 'cupCounter';
+        D.propPitcher = t < 0.85 ? 'pitcherCounter' : t < 8.1 ? 'handL' : 'pitcherCounter';
+
+        D.pitcherRotZ = sPath([[0,0],[1.3,0],[1.7,-0.45],[5.2,-0.45],[5.7,-0.2],[6.2,0],[11,0]], t);
+        D.milkStream = (t > 1.7 && t < 5.5) ? 1 : 0;
+        D.cupFill = sPath([[0,0.55],[1.6,0.55],[5.2,0.85],[11,0.85]], t);
+        D.cupArt = sPath([[0,0],[2.6,0],[5.2,1],[11,1]], t);
+        D.cupRotX = sPath([[0,0],[6.1,0],[6.6,0.30],[7.6,0.30],[8.1,0],[11,0]], t);
+        D.headX = sPath([[0,0],[6.0,0],[6.6,0.05],[8.5,0],[11,0]], t);
+      }
+    }
+  };
+
+  /* ---------- STATE MACHINE ---------- */
+  const state = {name:'idle', t:0};
+
+  function setState(name){
+    if(state.name === name) return;
+    if(name !== 'idle' && (state.name === 'espresso' || state.name === 'steaming' || state.name === 'pouring')){
+      toast('Arman is finishing — one moment ☕');
+      return;
+    }
+    state.name = name; state.t = 0;
+    if(ACTIONS[name].onStart) ACTIONS[name].onStart();
+    if(speechEl) speechEl.textContent = SPEECH[name] || SPEECH.idle;
+    buttons.forEach(b=>b.classList.toggle('active', b.dataset.baristaAction === name));
+    if(name === 'idle') buttons.forEach(b=>b.classList.remove('active'));
   }
-  setState('greeting');
-  document.querySelectorAll('[data-barista-action]').forEach(btn=>{
-    btn.addEventListener('click',()=>setState(btn.dataset.baristaAction));
+
+  buttons.forEach(b=>{
+    b.addEventListener('click',()=>setState(b.dataset.baristaAction));
   });
 
-  const clock=new THREE.Clock();
-  function animate(){
-    requestAnimationFrame(animate);
-    const dt=Math.min(clock.getDelta(),0.05);
-    const t=clock.getElapsedTime();
-    stateTime+=dt;
+  /* ---------- MOUSE FOCUS ---------- */
+  const mouseFocus = V(0,1.45,2.5);
+  let mouseNX = 0, mouseNY = 0;
+  window.addEventListener('mousemove', (e)=>{
+    mouseNX = (e.clientX / window.innerWidth) * 2 - 1;
+    mouseNY = (e.clientY / window.innerHeight) * 2 - 1;
+    mouseFocus.set(mouseNX * 1.6, 1.45 - mouseNY * 0.6, 2.2);
+  }, {passive:true});
 
-    mouse.x+=(target.x-mouse.x)*0.08;
-    mouse.y+=(target.y-mouse.y)*0.08;
+  /* ---------- PROP UPDATE ---------- */
+  const scratchEuler = new THREE.Euler();
+  const scratchQ = new THREE.Quaternion();
 
-    // Breathing
-    const breath=Math.sin(t*1.8)*0.02;
-    torso.scale.y=1+breath*0.4;
-    torso.scale.x=1-breath*0.1;
-    torso.scale.z=1-breath*0.1;
-    headGroup.position.y=0.76+breath*0.6;
+  const HOLD_OFFSETS = {
+    pf: V(0,0,0),
+    tamper: V(0,0.075,0),
+    pitcher: V(0,0,0),
+    cup: V(0,0.03,-0.03)
+  };
 
-    // Head follow
-    headGroup.rotation.y=mouse.x*0.35;
-    headGroup.rotation.x=mouse.y*0.22;
-    headGroup.rotation.z=Math.sin(t*0.8)*0.02;
-
-    // Blink
-    blinkTimer+=dt;
-    if(blinkTimer>nextBlink){ blinkTimer=0; nextBlink=2+Math.random()*3.5; blinkStart=t; }
-    if(t-blinkStart<0.18){
-      const p=(t-blinkStart)/0.18;
-      const s=1-Math.sin(p*Math.PI)*0.92;
-      eyeGroupL.scale.y=s; eyeGroupR.scale.y=s;
-    } else { eyeGroupL.scale.y=1; eyeGroupR.scale.y=1; }
-
-    // Steam
-    steamParticles.forEach(sp=>{
-      sp.position.y+=sp.userData.speed*dt;
-      sp.material.opacity=0.35*Math.max(0,1-(sp.position.y+1.45)/0.8);
-      sp.position.x+=Math.sin(t*2+sp.userData.offset)*0.0012;
-      if(sp.position.y>-1.0){
-        sp.position.y=-1.48;
-        sp.position.x=0.95+(Math.random()-0.5)*0.18;
-        sp.position.z=0.45+(Math.random()-0.5)*0.18;
-        sp.material.opacity=0.35;
-      }
-    });
-
-    // Idle sway
-    const sway=Math.sin(t*1.4)*0.05;
-    armGroupL.rotation.x=sway*0.6;
-    armGroupR.rotation.x=-sway*0.6;
-
-    if(state==='greeting'){
-      if(stateTime<3.0){
-        armGroupR.rotation.z=-0.35-Math.sin(stateTime*8)*0.7;
-        armGroupR.rotation.x=-0.25;
-      } else { setState('idle'); }
-    } else if(state==='teaching'){
-      armGroupL.rotation.z=0.35+Math.sin(t*3)*0.2;
-      armGroupL.rotation.x=-0.5+Math.sin(t*2)*0.2;
-      armGroupR.rotation.z=-0.35-Math.sin(t*3)*0.15;
-      armGroupR.rotation.x=-0.4;
-    } else if(state==='espresso'){
-      armGroupR.rotation.x=-1.4+Math.sin(t*2)*0.06;
-      armGroupR.rotation.z=-0.3;
-      armGroupL.rotation.z=0.4;
-    } else if(state==='pouring'){
-      armGroupR.rotation.x=-1.15+Math.sin(t*1.5)*0.15;
-      armGroupR.rotation.z=-0.15;
-      armGroupL.rotation.x=-0.9+Math.sin(t*1.5)*0.1;
-      headGroup.rotation.x=0.3;
-    } else if(state==='steaming'){
-      armGroupR.rotation.x=-0.8;
-      armGroupR.rotation.z=-0.6+Math.sin(t*4)*0.1;
-      armGroupL.rotation.x=-0.7+Math.sin(t*4)*0.05;
-      headGroup.rotation.x=0.15;
+  function updateProp(prop, owner, rotX, rotY, rotZ, holdOffset, dt){
+    scratchEuler.set(rotX, rotY, rotZ);
+    scratchQ.setFromEuler(scratchEuler);
+    let targetPos, targetQ, k;
+    if(owner === 'handL' || owner === 'handR'){
+      const hp = owner === 'handL' ? cur.hL : cur.hR;
+      targetQ = scratchQ;
+      _v1.copy(holdOffset).applyQuaternion(targetQ);
+      targetPos = _v2.copy(hp).sub(_v1);
+      k = 1 - Math.exp(-45 * dt);
     } else {
-      armGroupL.rotation.z+=(0.35-armGroupL.rotation.z)*0.08;
-      armGroupR.rotation.z+=(-0.35-armGroupR.rotation.z)*0.08;
-      armGroupR.rotation.x+=(0-armGroupR.rotation.x)*0.08;
-      armGroupL.rotation.x+=(0-armGroupL.rotation.x)*0.08;
-      headGroup.rotation.x+=(mouse.y*0.22-headGroup.rotation.x)*0.05;
+      const a = A[owner] || A.pfLock;
+      targetPos = a.p;
+      targetQ = a.q;
+      k = 1 - Math.exp(-15 * dt);
+    }
+    prop.position.lerp(targetPos, k);
+    prop.quaternion.slerp(targetQ, k);
+  }
+
+  function setStream(mesh, a, b, visible, thickness){
+    if(!visible || a.distanceTo(b) < 0.01){ mesh.visible = false; return; }
+    mesh.visible = true;
+    _v1.subVectors(b, a);
+    const len = _v1.length();
+    mesh.position.copy(a).addScaledVector(_v1, 0.5);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), _v1.clone().normalize());
+    mesh.scale.set(thickness/0.0055, len, thickness/0.0055);
+  }
+
+  /* ---------- UPDATE ---------- */
+  let blinkTimer = 0, nextBlink = 2 + Math.random()*3, blinkStart = -10;
+  const clock = new THREE.Clock();
+  let globalTime = 0;
+
+  function update(dt){
+    globalTime += dt;
+    state.t += dt;
+
+    const act = ACTIONS[state.name];
+    if(state.t > act.duration && state.name !== 'idle'){
+      setState('idle');
     }
 
-    renderer.render(scene,camera);
+    // Reset desired to defaults
+    D.rootX = 0; D.rootY = 0; D.rootYaw = 0;
+    D.torsoX = 0; D.torsoY = 0; D.torsoZ = 0;
+    D.headX = 0; D.headY = 0; D.headZ = 0;
+    D.browUp = 0; D.smile = 0.55; D.talk = 0;
+    D.gripL = 0.2; D.gripR = 0.2;
+    D.wrxL = 0; D.wryL = 0; D.wrzL = 0;
+    D.wrxR = 0; D.wryR = 0; D.wrzR = 0;
+    D.grinder = 0; D.steam = 0; D.espressoStream = 0; D.milkStream = 0;
+    D.pfRotX = 0; D.pfRotY = 0; D.pfRotZ = 0;
+    D.cupRotX = 0; D.cupRotY = 0; D.cupRotZ = 0;
+    D.pitcherRotX = 0; D.pitcherRotY = 0; D.pitcherRotZ = 0;
+    D.hL.copy(REST_L); D.hR.copy(REST_R);
+
+    ACTIONS[state.name].fn(state.t, D);
+
+    // Focus point = midpoint of hands (actions drive the attention)
+    D.focus.copy(D.hL).add(D.hR).multiplyScalar(0.5);
+    if(state.name === 'idle' || state.name === 'greeting') D.focus.copy(mouseFocus);
+    if(state.name === 'espresso' && state.t > 9.6 && state.t < 15.9) D.focus.copy(A.cupSpout.p).add(V(0,0.12,0));
+    if(state.name === 'pouring' && state.t > 6.2 && state.t < 8.2) D.focus.copy(D.hR).add(V(0,0.05,0.1));
+
+    // Smoothing
+    const kb = 1 - Math.exp(-11 * dt);
+    const kh = 1 - Math.exp(-15 * dt);
+    const ks = 1 - Math.exp(-13 * dt);
+    ['rootX','rootY','rootYaw','torsoX','torsoY','torsoZ','headX','headY','headZ','browUp','smile','talk',
+     'gripL','gripR','wrxL','wryL','wrzL','wrxR','wryR','wrzR',
+     'grinder','steam','espressoStream','milkStream',
+     'pfRotX','pfRotY','pfRotZ','cupRotX','cupRotY','cupRotZ','pitcherRotX','pitcherRotY','pitcherRotZ',
+     'pfDose','pitcherMilk','cupFill','cupArt'].forEach(k=>{
+      cur[k] += (D[k] - cur[k]) * (k === 'cupFill' || k === 'cupArt' || k === 'talk' ? kh : ks);
+    });
+    cur.hL.lerp(D.hL, kh);
+    cur.hR.lerp(D.hR, kh);
+
+    cur.propPF = D.propPF;
+    cur.propTamper = D.propTamper;
+    cur.propPitcher = D.propPitcher;
+    cur.propCup = D.propCup;
+
+    // ---- Apply to rig ----
+    root.position.x = cur.rootX;
+    root.position.y = cur.rootY;
+    root.rotation.y = cur.rootYaw;
+
+    torso.rotation.set(cur.torsoX, cur.torsoY, cur.torsoZ);
+
+    // Head look-at (auto) + authored offsets
+    root.updateMatrixWorld(true);
+    headGroup.getWorldPosition(_v1);
+    _v2.subVectors(D.focus, _v1);
+    const distXZ = Math.hypot(_v2.x, _v2.z) || 1;
+    const lookYaw = Math.max(-0.5, Math.min(0.5, Math.atan2(_v2.x, _v2.z) * 0.65));
+    const lookPitch = Math.max(-0.32, Math.min(0.3, -Math.atan2(_v2.y - 0.08, distXZ) * 0.55));
+    const targetHeadY = lookYaw + cur.headY;
+    const targetHeadX = lookPitch + cur.headX;
+    headGroup.rotation.y += (targetHeadY - headGroup.rotation.y) * (1 - Math.exp(-8*dt));
+    headGroup.rotation.x += (targetHeadX - headGroup.rotation.x) * (1 - Math.exp(-8*dt));
+    headGroup.rotation.z += (cur.headZ - headGroup.rotation.z) * (1 - Math.exp(-8*dt));
+
+    // Eyes
+    const residualYaw = Math.max(-0.3, Math.min(0.3, lookYaw - headGroup.rotation.y));
+    const residualPitch = Math.max(-0.2, Math.min(0.2, lookPitch - headGroup.rotation.x));
+    eyes.forEach(e=>{
+      e.rotation.y += (residualYaw - e.rotation.y) * (1 - Math.exp(-10*dt));
+      e.rotation.x += (residualPitch - e.rotation.x) * (1 - Math.exp(-10*dt));
+    });
+
+    // Blink
+    blinkTimer += dt;
+    if(blinkTimer > nextBlink){
+      blinkTimer = 0;
+      nextBlink = 2 + Math.random()*3.4;
+      blinkStart = globalTime;
+    }
+    let blinkScale = 1;
+    if(globalTime - blinkStart < 0.16){
+      const p = (globalTime - blinkStart) / 0.16;
+      blinkScale = 1 - Math.sin(p * Math.PI) * 0.92;
+    }
+    eyes.forEach(e=>{ e.scale.y = blinkScale; });
+
+    // Brows
+    brows.forEach((b, i)=>{
+      const baseY = 0.062;
+      b.position.y = baseY + cur.browUp * 0.014;
+      const sx = i === 0 ? -1 : 1;
+      b.rotation.z = -sx * (0.14 - cur.browUp * 0.1 + cur.talk * 0.05);
+    });
+
+    // Mouth
+    const talk = Math.max(0, Math.min(1, cur.talk));
+    smileMesh.scale.set(1 + cur.smile * 0.18, 1 + cur.smile * 0.28, 1);
+    smileMesh.scale.multiplyScalar(1 - talk * 0.55);
+    smileMesh.visible = talk < 0.85;
+    mouthOpen.scale.set(1, Math.max(0.001, talk * 1.1), 1);
+    mouthOpen.position.y = -0.064 - talk * 0.008;
+    mouthOpen.visible = talk > 0.05;
+
+    // ---- IK arms ----
+    root.updateMatrixWorld(true);
+    solveArm(armL, cur.hL, 1);
+    solveArm(armR, cur.hR, -1);
+    root.updateMatrixWorld(true);
+
+    // Wrists & fingers
+    armL.hand.rotation.set(cur.wrxL, cur.wryL, cur.wrzL);
+    armR.hand.rotation.set(cur.wrxR, cur.wryR, cur.wrzR);
+    armL.fingers.forEach(f=>{ f.rotation.x = -cur.gripL * 1.45; });
+    armR.fingers.forEach(f=>{ f.rotation.x = -cur.gripR * 1.45; });
+    armL.thumb.rotation.x = -0.3 - cur.gripL * 0.7;
+    armR.thumb.rotation.x = -0.3 - cur.gripR * 0.7;
+
+    // ---- Props ----
+    updateProp(portafilter, cur.propPF, cur.pfRotX, cur.pfRotY, cur.pfRotZ, HOLD_OFFSETS.pf, dt);
+    updateProp(tamper, cur.propTamper, 0, 0, 0, HOLD_OFFSETS.tamper, dt);
+    updateProp(pitcher, cur.propPitcher, cur.pitcherRotX, cur.pitcherRotY, cur.pitcherRotZ, HOLD_OFFSETS.pitcher, dt);
+    updateProp(cup, cur.propCup, cur.cupRotX, cur.cupRotY, cur.cupRotZ, HOLD_OFFSETS.cup, dt);
+
+    portafilter.updateMatrixWorld(true);
+    cup.updateMatrixWorld(true);
+    pitcher.updateMatrixWorld(true);
+
+    // Portafilter puck
+    pfPuck.visible = cur.pfDose > 0.05;
+    pfPuck.scale.y = Math.max(0.01, cur.pfDose);
+
+    // Cup contents
+    cLiquid.visible = cur.cupFill > 0.02;
+    cLiquid.position.y = 0.010 + cur.cupFill * 0.045;
+    cLiquid.scale.setScalar(0.88 + cur.cupFill * 0.12);
+    cCrema.visible = cur.cupFill > 0.2;
+    cCrema.position.y = cLiquid.position.y + 0.0012;
+    cCrema.scale.setScalar(0.88 + cur.cupFill * 0.12);
+    cCrema.material.opacity = Math.min(1, (cur.cupFill - 0.2) * 3);
+    cArt.visible = cur.cupArt > 0.03;
+    cArt.position.y = cLiquid.position.y + 0.0022;
+    cArt.scale.setScalar(Math.max(0.02, cur.cupArt));
+    cArt.material.opacity = Math.min(1, cur.cupArt * 1.5);
+
+    // Pitcher milk
+    pMilk.visible = cur.pitcherMilk > 0.05;
+    pMilk.position.y = 0.015 + cur.pitcherMilk * 0.06;
+
+    // ---- Streams ----
+    // Espresso: from spout to cup
+    _v1.set(0.08, -0.035, 0); portafilter.localToWorld(_v1);
+    _v2.set(0, 0.03, 0); cup.localToWorld(_v2);
+    setStream(espressoStreamMesh, _v1, _v2, cur.espressoStream > 0.05, 0.007 * Math.min(1, cur.espressoStream));
+    espressoStreamMesh.material.opacity = 1;
+
+    // Milk: from pitcher spout to cup
+    _v1.set(0.125, 0.115, 0); pitcher.localToWorld(_v1);
+    _v2.set(0, 0.05, 0); cup.localToWorld(_v2);
+    setStream(milkStreamMesh, _v1, _v2, cur.milkStream > 0.05, 0.006 * Math.min(1, cur.milkStream));
+
+    // ---- Steam particles ----
+    steamParticles.forEach(sp=>{
+      if(cur.steam < 0.05){ sp.visible = false; return; }
+      sp.visible = true;
+      const u = sp.userData;
+      u.life += dt * u.speed;
+      if(u.life > 1) u.life -= 1;
+      const y = WAND_TIP.y - 0.15 + u.life * 0.42;
+      sp.position.set(
+        WAND_TIP.x + Math.sin(u.life * 5 + u.drift) * 0.05,
+        y,
+        WAND_TIP.z + Math.cos(u.life * 4 + u.drift) * 0.05
+      );
+      const s = 0.6 + u.life * 1.6;
+      sp.scale.setScalar(s);
+      sp.material.opacity = 0.32 * (1 - u.life) * cur.steam;
+    });
+
+    // ---- Grounds particles ----
+    groundsParticles.forEach(g=>{
+      if(cur.grinder < 0.5){ g.visible = false; return; }
+      g.visible = true;
+      const u = g.userData;
+      u.life += dt * 1.6;
+      if(u.life > 1) u.life -= 1;
+      const y = GRIND_CHUTE.y - u.life * 0.17;
+      g.position.set(
+        GRIND_CHUTE.x + (Math.sin(g.id*7.3 + u.life*10) * 0.025),
+        y,
+        GRIND_CHUTE.z + (Math.cos(g.id*4.1 + u.life*8) * 0.025)
+      );
+    });
+
+    // Grinder vibration
+    if(cur.grinder > 0.1){
+      grinder.position.x = -0.62 + Math.sin(globalTime * 55) * 0.0025 * cur.grinder;
+      grinder.position.z = 0.50 + Math.cos(globalTime * 47) * 0.002 * cur.grinder;
+    } else {
+      grinder.position.x += (-0.62 - grinder.position.x) * 0.2;
+      grinder.position.z += (0.50 - grinder.position.z) * 0.2;
+    }
+
+    // Speech bubble auto-return
+    if(state.name === 'idle' && speechEl && speechEl.textContent !== SPEECH.idle && state.t > 2.2){
+      speechEl.textContent = SPEECH.idle;
+    }
   }
-  animate();
+
+  /* ---------- RENDER LOOP ---------- */
+  let running = true;
+  let rafId = null;
+  let lastNow = 0;
+  let firstFrame = true;
+
+  function resize(){
+    const w = container.clientWidth, h = container.clientHeight;
+    if(!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    if(camera.aspect < 0.85){
+      camera.position.z = 6.4 * Math.pow(0.85 / camera.aspect, 0.55);
+    } else {
+      camera.position.z = 6.4;
+    }
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  if(window.ResizeObserver) new ResizeObserver(resize).observe(container);
+
+  function loop(now){
+    rafId = requestAnimationFrame(loop);
+    if(!running) return;
+    if(!lastNow) lastNow = now;
+    let dt = (now - lastNow) / 1000;
+    lastNow = now;
+    if(dt > 0.06) dt = 0.06;
+    if(dt <= 0) dt = 0.016;
+
+    update(dt);
+    renderer.render(scene, camera);
+
+    if(firstFrame){
+      firstFrame = false;
+      if(loaderEl){
+        loaderEl.classList.add('hide');
+        setTimeout(()=>{ if(loaderEl) loaderEl.style.display='none'; }, 700);
+      }
+    }
+  }
+
+  // Pause when hero is off-screen or tab hidden
+  if('IntersectionObserver' in window){
+    const vis = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{
+        const visible = en.isIntersecting && !document.hidden;
+        running = visible;
+        if(visible) lastNow = 0;
+      });
+    }, {threshold: 0.02});
+    vis.observe(container);
+  }
+  document.addEventListener('visibilitychange', ()=>{
+    if(document.hidden){ running = false; }
+    else { running = true; lastNow = 0; }
+  });
+
+  // Initial render
+  update(0.016);
+  renderer.render(scene, camera);
+  if(firstFrame){
+    firstFrame = false;
+    if(loaderEl){
+      loaderEl.classList.add('hide');
+      setTimeout(()=>{ if(loaderEl) loaderEl.style.display='none'; }, 700);
+    }
+  }
+  rafId = requestAnimationFrame(loop);
+
+  // Auto greeting
+  if(!reduceMotion){
+    setTimeout(()=>{ if(state.name === 'idle') setState('greeting'); }, 900);
+  } else {
+    if(speechEl) speechEl.textContent = SPEECH.idle;
+  }
 }
 
 /* ============================================================
@@ -2511,9 +3658,10 @@ function init(){
   initScrollUI();
   initReveal();
   updateProgressUI();
-  initBarista();
 
-  // Dashboard buttons
+  // Defer 3D build slightly so page paints first
+  setTimeout(()=>{ try{ initBarista3D(); }catch(err){ console.warn('3D init failed', err); document.body.classList.add('no-three'); const l=document.getElementById('baristaLoader'); if(l) l.style.display='none'; } }, 80);
+
   document.getElementById('certBtn').addEventListener('click',openCert);
   document.getElementById('challengeBtn').addEventListener('click',startChallenge);
   document.getElementById('certClose').addEventListener('click',closeCert);
